@@ -1,0 +1,13 @@
+{
+  "text": "A dog barking a few times far away across a village, distant and calm, isolated, no people, no music, one-shot",
+  "duration_seconds": 3.0,
+  "prompt_influence": 0.5,
+  "loop": false,
+  "model_id": "eleven_text_to_sound_v3",
+  "id": "dog_bark",
+  "variant": 1,
+  "category": "countryside",
+  "kind": "event",
+  "output_format": "mp3_44100_128",
+  "generated_at": "2026-11-28T08:25:42+00:00"
+}

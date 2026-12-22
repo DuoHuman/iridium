@@ -1,0 +1,13 @@
+{
+  "text": "City at night heard from an open window, distant traffic hum, occasional far siren, calm, seamless ambience loop",
+  "duration_seconds": 25.0,
+  "prompt_influence": 0.5,
+  "loop": true,
+  "model_id": "eleven_text_to_sound_v3",
+  "id": "city_night",
+  "variant": 1,
+  "category": "city",
+  "kind": "bed",
+  "output_format": "mp3_44100_128",
+  "generated_at": "2026-11-27T09:31:36+00:00"
+}

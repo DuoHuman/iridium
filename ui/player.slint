@@ -1,0 +1,545 @@
+// Immersion screen + persistent player dock. spec://vibe#gui-redesign
+import { Theme } from "theme.slint";
+import { AppState } from "state.slint";
+import { Icon, IconBtn, PlayButton, Slider, Segmented, Btn, Tag, LevelBars, SectionLabel } from "components.slint";
+
+component StatusDot inherits Rectangle {
+    in property <int> transport;
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: root.transport == 0 ? Theme.accent : root.transport == 1 ? Theme.warning : Theme.text-dim;
+}
+
+export component Dock inherits Rectangle {
+    property <bool> compact: root.width < 1340px;
+    property <bool> tiny: root.width < 1100px;
+    // below this the sound mode moves into the popover with variability
+    property <bool> narrow: root.width < 960px;
+    height: 88px;
+    background: Theme.chrome;
+    Rectangle {
+        y: 0;
+        height: 1px;
+        background: Theme.border;
+    }
+    HorizontalLayout {
+        padding-left: 20px;
+        padding-right: 16px;
+        spacing: root.tiny ? 10px : 16px;
+        VerticalLayout {
+            alignment: center;
+            PlayButton {
+                playing: AppState.transport == 0;
+                tooltip: AppState.transport == 0 ? @tr("Pause (Space)") : @tr("Play (Space)");
+                clicked => { AppState.play-pause(); }
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            IconBtn {
+                icon: "stop";
+                icon-size: 15px;
+                enabled: AppState.transport != 2;
+                tooltip: @tr("Stop: silence and reset the session time");
+                tip-above: true;
+                clicked => { AppState.stop(); }
+            }
+        }
+        // current world → Immersion
+        Rectangle {
+            width: root.tiny ? 56px : 240px;
+            border-radius: Theme.r-control;
+            background: wta.has-hover ? Theme.hover : transparent;
+            accessible-role: button;
+            accessible-label: AppState.world-name;
+            accessible-action-default => { AppState.navigate(0); }
+            wta := TouchArea {
+                mouse-cursor: pointer;
+                clicked => { AppState.navigate(0); }
+            }
+            HorizontalLayout {
+                padding: 4px;
+                spacing: Theme.s3;
+                VerticalLayout {
+                    alignment: center;
+                    Rectangle {
+                        width: 52px;
+                        height: 52px;
+                        border-radius: 8px;
+                        clip: true;
+                        background: Theme.raised;
+                        Image {
+                            source: AppState.world-thumb;
+                            width: parent.width;
+                            height: parent.height;
+                            image-fit: cover;
+                        }
+                    }
+                }
+                if !root.tiny: VerticalLayout {
+                    alignment: center;
+                    spacing: 2px;
+                    Text {
+                        text: AppState.world-name;
+                        color: Theme.text;
+                        font-size: 16px;
+                        font-weight: 600;
+                        overflow: elide;
+                    }
+                    HorizontalLayout {
+                        spacing: 6px;
+                        VerticalLayout {
+                            alignment: center;
+                            StatusDot { transport: AppState.transport; }
+                        }
+                        Text {
+                            text: AppState.state-text;
+                            color: Theme.text-secondary;
+                            font-size: Theme.fs-secondary;
+                            overflow: elide;
+                        }
+                    }
+                }
+            }
+        }
+        Rectangle { horizontal-stretch: 1; }
+        // controls sit on the dock's centre line; their captions float above them
+        // so every control in the bar shares one vertical centre
+        if !root.narrow: Rectangle {
+            min-width: mode-seg.min-width;
+            preferred-width: mode-seg.preferred-width;
+            horizontal-stretch: 0;
+            mode-seg := Segmented {
+                y: (parent.height - self.height) / 2;
+                width: parent.width;
+                items: AppState.mode-names;
+                tips: AppState.mode-tips;
+                index: AppState.mode-index;
+                picked(i) => { AppState.mode-selected(i); }
+            }
+            if !root.tiny: Text {
+                x: 2px;
+                y: mode-seg.y - self.height - 3px;
+                text: @tr("Sound mode");
+                color: Theme.text-dim;
+                font-size: Theme.fs-small;
+            }
+        }
+        if !root.compact: Rectangle {
+            width: 160px;
+            var-row := HorizontalLayout {
+                y: (parent.height - self.height) / 2;
+                height: 24px;
+                spacing: 8px;
+                Slider {
+                    value: AppState.variety;
+                    label: @tr("Variability");
+                    moved(v) => { AppState.variety-changed(v); }
+                }
+                Text {
+                    text: round(AppState.variety * 100);
+                    color: Theme.text-secondary;
+                    font-size: Theme.fs-secondary;
+                    width: 26px;
+                    horizontal-alignment: right;
+                    vertical-alignment: center;
+                }
+            }
+            Text {
+                x: 0;
+                y: var-row.y - self.height - 9px;
+                text: @tr("Variability");
+                color: Theme.text-dim;
+                font-size: Theme.fs-small;
+            }
+        }
+        HorizontalLayout {
+            spacing: 6px;
+            VerticalLayout {
+                alignment: center;
+                IconBtn {
+                    icon: AppState.muted ? "mute" : "volume";
+                    tooltip: AppState.muted ? @tr("Unmute") : @tr("Mute");
+                    tip-above: true;
+                    clicked => { AppState.mute-toggled(); }
+                }
+            }
+            VerticalLayout {
+                alignment: center;
+                width: root.compact ? 90px : 110px;
+                Slider {
+                    value: AppState.master;
+                    label: @tr("Volume");
+                    enabled: !AppState.muted;
+                    moved(v) => { AppState.master-changed(v); }
+                }
+            }
+            Text {
+                text: round(AppState.master * 100) + "%";
+                color: Theme.text-secondary;
+                font-size: Theme.fs-secondary;
+                width: 40px;
+                horizontal-alignment: right;
+                vertical-alignment: center;
+            }
+        }
+        if root.compact: VerticalLayout {
+            alignment: center;
+            IconBtn {
+                icon: "sliders";
+                tooltip: root.narrow ? @tr("Sound mode and variability") : @tr("Variability");
+                tip-above: true;
+                clicked => { var-pop.show(); }
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            IconBtn {
+                icon: AppState.animation ? "motion" : "still";
+                active: !AppState.animation;
+                tooltip: AppState.animation ? @tr("Animation on — click to show a still image of the world") : @tr("Still image — click to turn the animation on");
+                tip-above: true;
+                clicked => { AppState.animation-toggled(); }
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            IconBtn {
+                icon: "fullscreen";
+                tooltip: @tr("Full screen (F11)");
+                tip-above: true;
+                clicked => { AppState.toggle-fullscreen(); }
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            IconBtn {
+                icon: "mini";
+                tooltip: @tr("Compact player");
+                tip-above: true;
+                clicked => { AppState.open-mini(); }
+            }
+        }
+    }
+    var-pop := PopupWindow {
+        x: root.width - self.width - 20px;
+        y: -self.height - 12px;
+        width: root.narrow ? 560px : 280px;
+        height: root.narrow ? 150px : 84px;
+        close-policy: close-on-click-outside;
+        Rectangle {
+            background: Theme.raised;
+            border-color: Theme.border;
+            border-width: 1px;
+            border-radius: Theme.r-panel;
+            drop-shadow-blur: 16px;
+            drop-shadow-color: #00000080;
+            VerticalLayout {
+                padding: 14px;
+                spacing: 6px;
+                if root.narrow: Text {
+                    text: @tr("Sound mode");
+                    color: Theme.text-secondary;
+                    font-size: Theme.fs-small;
+                }
+                if root.narrow: Segmented {
+                    items: AppState.mode-names;
+                    tips: AppState.mode-tips;
+                    index: AppState.mode-index;
+                    picked(i) => { AppState.mode-selected(i); }
+                }
+                Text {
+                    text: @tr("Variability");
+                    color: Theme.text-secondary;
+                    font-size: Theme.fs-small;
+                }
+                HorizontalLayout {
+                    spacing: 8px;
+                    Slider {
+                        value: AppState.variety;
+                        label: @tr("Variability");
+                        moved(v) => { AppState.variety-changed(v); }
+                    }
+                    Text {
+                        text: round(AppState.variety * 100);
+                        color: Theme.text-secondary;
+                        width: 30px;
+                        horizontal-alignment: right;
+                        vertical-alignment: center;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// The living scene (shared by Immersion and full screen).
+export component Scene inherits Rectangle {
+    clip: true;
+    background: Theme.bg;
+    // animation off: a still image of the current world, nothing else is redrawn
+    if !AppState.animation: Image {
+        source: AppState.scene-still;
+        image-fit: cover;
+        image-rendering: smooth;
+        width: root.width;
+        height: root.height;
+    }
+    if AppState.animation && AppState.scene-cover-mode: Image {
+        source: AppState.scene-cover;
+        image-fit: cover;
+        image-rendering: smooth;
+        width: root.width * AppState.cam-zoom;
+        height: root.height * AppState.cam-zoom;
+        x: (root.width - self.width) / 2 + AppState.cam-x * (self.width - root.width) / 2;
+        y: (root.height - self.height) / 2 + AppState.cam-y * (self.height - root.height) / 2;
+    }
+    if AppState.animation && AppState.scene-cover-mode: Image {
+        source: AppState.scene-particles;
+        image-fit: fill;
+        image-rendering: smooth;
+        width: root.width;
+        height: root.height;
+    }
+    if AppState.animation && !AppState.scene-cover-mode: Image {
+        source: AppState.viz;
+        image-fit: fill;
+        image-rendering: smooth;
+        width: root.width;
+        height: root.height;
+    }
+    // time of day / pause dimming and a soft thunder glow (never a strobe)
+    // plain translucent fills (no opacity layers)
+    Rectangle {
+        background: #050A0C.with-alpha(clamp(AppState.scene-dim, 0, 1));
+    }
+    Rectangle {
+        background: #E4ECF8.with-alpha(clamp(AppState.flash * 0.10, 0, 1));
+    }
+    @children
+}
+
+export component ImmersionPage inherits Rectangle {
+    property <bool> narrow: root.width < 1100px;
+    property <bool> fs: AppState.fullscreen;
+    Scene {
+        width: root.width;
+        height: root.height;
+        // readable text: gradient under the caption
+        Rectangle {
+            y: root.height * 0.35;
+            height: root.height * 0.65;
+            background: @linear-gradient(180deg, #101A1800 0%, #101A1899 50%, #101A18EE 100%);
+        }
+        if root.fs: TouchArea {
+            mouse-cursor: AppState.controls-visible ? default : none;
+            changed mouse-x => { AppState.pointer-activity(); }
+            changed mouse-y => { AppState.pointer-activity(); }
+            clicked => { AppState.pointer-activity(); }
+        }
+        if !AppState.engine-ok: Rectangle {
+            x: (root.width - self.width) / 2;
+            y: 20px;
+            width: min(560px, root.width - 40px);
+            height: 44px;
+            border-radius: Theme.r-control;
+            background: Theme.raised;
+            border-width: 1px;
+            border-color: Theme.error;
+            Text {
+                text: @tr("Audio device unavailable — retrying every 3 s. Check Settings → Playback.");
+                color: Theme.text;
+                font-size: Theme.fs-secondary;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+                wrap: word-wrap;
+                width: parent.width - 24px;
+                x: 12px;
+            }
+        }
+        HorizontalLayout {
+            padding-left: root.narrow ? 32px : 56px;
+            padding-right: root.narrow ? 32px : 56px;
+            padding-bottom: root.fs ? 112px : (root.narrow ? 28px : 40px);
+            spacing: Theme.s5;
+            alignment: stretch;
+            VerticalLayout {
+                alignment: end;
+                spacing: 6px;
+                horizontal-stretch: 1;
+                if AppState.world-collection != "" && !root.fs: SectionLabel {
+                    text: AppState.world-collection;
+                    color: Theme.text-secondary;
+                    font-size: 13px;
+                    letter-spacing: 3px;
+                }
+                Text {
+                    text: AppState.world-name;
+                    color: Theme.text;
+                    font-size: root.fs ? 40px : clamp(root.width / 19, 40px, Theme.fs-world);
+                    font-weight: 400;
+                    overflow: elide;
+                }
+                Text {
+                    text: AppState.world-subtitle;
+                    color: Theme.text;
+                    font-size: root.fs ? 15px : 20px;
+                    overflow: elide;
+                    opacity: 0.92;
+                }
+                if !root.fs && AppState.world-blurb != "": Text {
+                    text: AppState.world-blurb;
+                    color: Theme.text-secondary;
+                    font-size: Theme.fs-body;
+                    overflow: elide;
+                }
+                if AppState.morph-progress >= 0: Rectangle {
+                    height: 3px;
+                    width: 240px;
+                    background: #E2EBE433;
+                    border-radius: 2px;
+                    Rectangle {
+                        x: 0;
+                        width: parent.width * AppState.morph-progress;
+                        background: Theme.accent;
+                        border-radius: 2px;
+                    }
+                }
+                if !root.fs: HorizontalLayout {
+                    spacing: 8px;
+                    padding-top: 6px;
+                    alignment: start;
+                    for c in AppState.world-chips: Tag { text: c; }
+                }
+                if !root.fs: HorizontalLayout {
+                    padding-top: 10px;
+                    alignment: start;
+                    Btn {
+                        text: @tr("Tune this world");
+                        icon: "studio";
+                        kind: 1;
+                        tooltip: @tr("Open the Studio with a draft of this world");
+                        clicked => { AppState.world-studio(AppState.world-id); }
+                    }
+                }
+            }
+            if !root.fs: VerticalLayout {
+                alignment: end;
+                spacing: 6px;
+                width: 220px;
+                HorizontalLayout {
+                    alignment: end;
+                    spacing: 8px;
+                    VerticalLayout {
+                        alignment: center;
+                        StatusDot { transport: AppState.transport; }
+                    }
+                    Text {
+                        text: AppState.state-text;
+                        color: Theme.text;
+                        font-size: Theme.fs-body;
+                    }
+                }
+                Text {
+                    text: AppState.elapsed;
+                    color: Theme.text;
+                    font-size: 32px;
+                    font-weight: 400;
+                    horizontal-alignment: right;
+                    accessible-role: text;
+                    accessible-label: @tr("Session time {}", AppState.elapsed);
+                }
+                LevelBars {
+                    levels: AppState.level-history;
+                    opacity: AppState.transport == 0 ? 1 : 0.35;
+                }
+            }
+        }
+        // full screen: controls appear on pointer movement / keyboard
+        if root.fs: Rectangle {
+            opacity: AppState.controls-visible ? 1 : 0;
+            animate opacity { duration: 300ms; }
+            Rectangle {
+                x: (root.width - self.width) / 2;
+                y: root.height - self.height - 32px;
+                width: 406px;
+                height: 60px;
+                border-radius: 30px;
+                background: #14211EE6;
+                border-width: 1px;
+                border-color: Theme.border;
+                HorizontalLayout {
+                    padding-left: 8px;
+                    padding-right: 14px;
+                    spacing: 10px;
+                    VerticalLayout {
+                        alignment: center;
+                        PlayButton {
+                            size: 44px;
+                            playing: AppState.transport == 0;
+                            tooltip: AppState.transport == 0 ? @tr("Pause (Space)") : @tr("Play (Space)");
+                            clicked => { AppState.play-pause(); }
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        IconBtn {
+                            icon: "stop";
+                            icon-size: 15px;
+                            enabled: AppState.transport != 2;
+                            tooltip: @tr("Stop: silence and reset the session time");
+                            tip-above: true;
+                            clicked => { AppState.stop(); }
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        IconBtn {
+                            icon: AppState.muted ? "mute" : "volume";
+                            tooltip: AppState.muted ? @tr("Unmute") : @tr("Mute");
+                            tip-above: true;
+                            clicked => { AppState.mute-toggled(); }
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        horizontal-stretch: 1;
+                        Slider {
+                            value: AppState.master;
+                            label: @tr("Volume");
+                            enabled: !AppState.muted;
+                            moved(v) => { AppState.master-changed(v); }
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        IconBtn {
+                            icon: AppState.animation ? "motion" : "still";
+                            active: !AppState.animation;
+                            tooltip: AppState.animation ? @tr("Animation on — click to show a still image of the world") : @tr("Still image — click to turn the animation on");
+                            tip-above: true;
+                            clicked => { AppState.animation-toggled(); }
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        IconBtn {
+                            icon: "exit-fullscreen";
+                            tooltip: @tr("Exit full screen (Esc)");
+                            tip-above: true;
+                            clicked => { AppState.toggle-fullscreen(); }
+                        }
+                    }
+                }
+            }
+            Text {
+                x: root.width - self.width - 32px;
+                y: root.height - 52px;
+                text: @tr("Esc — exit");
+                color: Theme.text-secondary;
+                font-size: Theme.fs-secondary;
+            }
+        }
+    }
+}

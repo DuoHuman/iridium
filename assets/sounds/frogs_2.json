@@ -1,0 +1,13 @@
+{
+  "text": "Frogs croaking near a pond at night, chorus, seamless ambience loop",
+  "duration_seconds": 22.0,
+  "prompt_influence": 0.5,
+  "loop": true,
+  "model_id": "eleven_text_to_sound_v3",
+  "id": "frogs",
+  "variant": 2,
+  "category": "frogs",
+  "kind": "bed",
+  "output_format": "mp3_44100_128",
+  "generated_at": "2026-11-27T09:30:57+00:00"
+}

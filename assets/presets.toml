@@ -1,0 +1,318 @@
+# DH Vibe — встроенные пресеты. spec://vibe#presets
+# mode: full (эмбиент + звуки) | samples (только звуки) | synth (только эмбиент)
+# moods: вес настроения; params: override параметров 0..1; activity: категория → 0..1
+# Категории без сгенерированных файлов просто молчат.
+
+[[preset]]
+id = "rainy_night"
+name_en = "Rainy Night"
+name_ru = "Дождливая ночь"
+mode = "full"
+time_of_day = "night"
+moods = { night = 0.6, dark = 0.4 }
+params = { brightness = 0.22 }
+activity = { rain = 0.7, night_animals = 0.5 }
+animate = [0.35, 0.12]
+distance = [0.3, 0.95]
+
+[[preset]]
+id = "thunderstorm"
+name_en = "Distant Thunderstorm"
+name_ru = "Далёкая гроза"
+mode = "full"
+time_of_day = "dusk"
+moods = { dark = 0.7, warm = 0.3 }
+params = { decay = 0.9, bloom = 0.35 }
+activity = { rain = 0.9, thunder = 0.6, wind = 0.4 }
+animate = [0.4, 0.2]
+distance = [0.4, 1.0]
+
+[[preset]]
+id = "forest_morning"
+name_en = "Forest Morning"
+name_ru = "Утро в лесу"
+mode = "full"
+time_of_day = "dawn"
+moods = { calm = 0.7, ethereal = 0.3 }
+params = { drone = 0.3 }
+activity = { forest = 0.6, birds = 0.8, water = 0.3, forest_birds = 0.4, waterbirds = 0.15 }
+animate = [0.3, 0.15]
+distance = [0.1, 0.8]
+
+[[preset]]
+id = "summer_meadow"
+name_en = "Summer Meadow"
+name_ru = "Летний луг"
+mode = "full"
+time_of_day = "day"
+moods = { warm = 0.6, calm = 0.4 }
+params = { brightness = 0.6, modal = 0.15 }
+activity = { insects = 0.7, birds = 0.5, wind = 0.3, small_animals = 0.35, raptors = 0.2 }
+animate = [0.3, 0.2]
+distance = [0.1, 0.7]
+
+[[preset]]
+id = "winter_blizzard"
+name_en = "Winter Blizzard"
+name_ru = "Зимняя вьюга"
+mode = "full"
+time_of_day = "night"
+moods = { frozen = 0.8, dark = 0.2 }
+params = { noise_bed = 0.6, noise_color = 0.3 }
+activity = { blizzard = 0.8 }
+animate = [0.45, 0.25]
+distance = [0.3, 1.0]
+
+[[preset]]
+id = "wolves_in_snow"
+name_en = "Wolves in the Snow"
+name_ru = "Волки в снегах"
+mode = "full"
+time_of_day = "night"
+moods = { frozen = 0.5, night = 0.5 }
+params = { space = 1.0, decay = 0.95 }
+activity = { blizzard = 0.4, night_animals = 0.9, wind = 0.3 }
+animate = [0.35, 0.1]
+distance = [0.5, 1.0]
+
+[[preset]]
+id = "campfire_night"
+name_en = "Campfire Night"
+name_ru = "Ночь у костра"
+mode = "full"
+time_of_day = "night"
+moods = { warm = 0.6, night = 0.4 }
+params = { warmth = 0.85, tape = 0.6 }
+activity = { fire = 0.8, fire_events = 0.6, insects = 0.4, night_animals = 0.3 }
+animate = [0.3, 0.12]
+distance = [0.0, 0.8]
+
+[[preset]]
+id = "night_pond"
+name_en = "Night Pond"
+name_ru = "Ночной пруд"
+mode = "full"
+time_of_day = "night"
+moods = { night = 0.7, calm = 0.3 }
+activity = { frogs = 0.7, insects = 0.6, lake = 0.3, nightingales = 0.45, marsh = 0.3 }
+animate = [0.3, 0.15]
+distance = [0.2, 0.9]
+
+[[preset]]
+id = "village_day"
+name_en = "Village Afternoon"
+name_ru = "Деревенский полдень"
+mode = "full"
+time_of_day = "day"
+moods = { warm = 0.7, calm = 0.3 }
+params = { pad = 0.5, drone = 0.25 }
+activity = { countryside = 0.7, birds = 0.4, insects = 0.3, small_animals = 0.25 }
+animate = [0.25, 0.15]
+distance = [0.2, 0.9]
+
+[[preset]]
+id = "city_night"
+name_en = "City at Night"
+name_ru = "Ночной город"
+mode = "full"
+time_of_day = "night"
+moods = { night = 0.5, ethereal = 0.5 }
+params = { tape = 0.75, wow = 0.45 }
+activity = { city = 0.6, rain = 0.3 }
+animate = [0.35, 0.15]
+distance = [0.3, 1.0]
+
+[[preset]]
+id = "rainy_cafe"
+name_en = "Rainy Café"
+name_ru = "Кафе в дождь"
+mode = "full"
+time_of_day = "day"
+moods = { warm = 0.8, calm = 0.2 }
+params = { drone = 0.2, modal = 0.15 }
+activity = { cafe = 0.6, rain = 0.5 }
+animate = [0.2, 0.1]
+distance = [0.1, 0.6]
+
+[[preset]]
+id = "stream_meditation"
+name_en = "Stream Meditation"
+name_ru = "Медитация у ручья"
+mode = "full"
+time_of_day = "day"
+moods = { calm = 0.6, ethereal = 0.4 }
+params = { density = 0.2, modal = 0.45 }
+activity = { water = 0.7, forest = 0.3, birds = 0.2, waterbirds = 0.2 }
+animate = [0.2, 0.08]
+distance = [0.1, 0.7]
+
+[[preset]]
+id = "deep_space"
+name_en = "Deep Space"
+name_ru = "Глубокий космос"
+mode = "synth"
+moods = { ethereal = 0.7, frozen = 0.3 }
+params = { space = 1.0, decay = 1.0, bloom = 0.6, drone = 0.4 }
+animate = [0.5, 0.1]
+
+[[preset]]
+id = "tape_dreams"
+name_en = "Tape Dreams"
+name_ru = "Ленточные сны"
+mode = "synth"
+moods = { warm = 0.7, calm = 0.3 }
+params = { tape = 0.95, wow = 0.75, warmth = 0.8, brightness = 0.35 }
+animate = [0.45, 0.2]
+
+[[preset]]
+id = "dark_drone"
+name_en = "Dark Drone"
+name_ru = "Тёмный дрон"
+mode = "synth"
+moods = { dark = 0.8, night = 0.2 }
+params = { drone = 1.0, pad = 0.2, noise_bed = 0.5, brightness = 0.12 }
+animate = [0.4, 0.08]
+
+[[preset]]
+id = "glass_bells"
+name_en = "Glass Bells"
+name_ru = "Стеклянные колокола"
+mode = "synth"
+moods = { frozen = 0.6, ethereal = 0.4 }
+params = { modal = 1.0, density = 0.55, warmth = 0.05, drone = 0.15 }
+animate = [0.35, 0.2]
+
+[[preset]]
+id = "focus"
+name_en = "Focus"
+name_ru = "Фокус"
+mode = "full"
+time_of_day = "day"
+moods = { calm = 1.0 }
+params = { density = 0.15, brightness = 0.3, pad = 0.4, modal = 0.05, noise_bed = 0.45, noise_color = 0.9 }
+activity = { rain = 0.35 }
+animate = [0.15, 0.05]
+distance = [0.3, 0.9]
+
+[[preset]]
+id = "sleep"
+name_en = "Sleep"
+name_ru = "Сон"
+mode = "full"
+time_of_day = "night"
+moods = { night = 0.6, calm = 0.4 }
+params = { brightness = 0.1, density = 0.1, modal = 0.0, noise_bed = 0.5, noise_color = 1.0 }
+activity = { rain = 0.5 }
+animate = [0.15, 0.04]
+distance = [0.5, 1.0]
+
+[[preset]]
+id = "pure_rain"
+name_en = "Pure Rain"
+name_ru = "Просто дождь"
+mode = "samples"
+time_of_day = "night"
+moods = { calm = 1.0 }
+activity = { rain = 0.8, thunder = 0.2 }
+distance = [0.3, 1.0]
+
+[[preset]]
+id = "wild_night"
+name_en = "Wild Night (sounds only)"
+name_ru = "Дикая ночь (только звуки)"
+mode = "samples"
+time_of_day = "night"
+moods = { night = 1.0 }
+activity = { forest = 0.5, night_animals = 0.8, insects = 0.5, wind = 0.3, nightingales = 0.3, marsh = 0.25 }
+distance = [0.4, 1.0]
+
+# ───────────── пресеты на пакетах AuExtra (видны, только если пакет найден) ─────────────
+
+[[preset]]
+id = "lake_dawn"
+name_en = "Lake at Dawn"
+name_ru = "Озеро на рассвете"
+mode = "full"
+time_of_day = "dawn"
+moods = { calm = 0.6, ethereal = 0.4 }
+params = { space = 0.85, modal = 0.2 }
+activity = { waterbirds = 0.7, lake = 0.35, wind = 0.2, forest_birds = 0.3 }
+animate = [0.3, 0.1]
+distance = [0.3, 1.0]
+needs = ["waterbirds"]
+
+[[preset]]
+id = "seashore"
+name_en = "Seashore"
+name_ru = "Морской берег"
+mode = "full"
+time_of_day = "day"
+moods = { calm = 0.5, ethereal = 0.5 }
+params = { noise_bed = 0.15, brightness = 0.6 }
+activity = { sea = 0.8, waterbirds = 0.5, wind = 0.3, raptors = 0.15 }
+animate = [0.35, 0.12]
+distance = [0.2, 1.0]
+needs = ["sea"]
+
+[[preset]]
+id = "nightingale_night"
+name_en = "Nightingale Night"
+name_ru = "Соловьиная ночь"
+mode = "full"
+time_of_day = "night"
+moods = { night = 0.6, warm = 0.4 }
+params = { drone = 0.35, pad = 0.6 }
+activity = { nightingales = 0.8, insects = 0.3, frogs = 0.25, night_animals = 0.2 }
+animate = [0.3, 0.1]
+distance = [0.2, 0.9]
+needs = ["nightingales"]
+
+[[preset]]
+id = "marshland"
+name_en = "Marshland at Dusk"
+name_ru = "Болото в сумерках"
+mode = "full"
+time_of_day = "dusk"
+moods = { dark = 0.6, night = 0.4 }
+params = { brightness = 0.25, noise_color = 0.85 }
+activity = { marsh = 0.75, waterbirds = 0.35, frogs = 0.5, insects = 0.3 }
+animate = [0.35, 0.12]
+distance = [0.3, 1.0]
+needs = ["marsh"]
+
+[[preset]]
+id = "taiga"
+name_en = "Taiga"
+name_ru = "Тайга"
+mode = "full"
+time_of_day = "day"
+moods = { calm = 0.5, frozen = 0.5 }
+params = { space = 0.8 }
+activity = { forest = 0.6, forest_birds = 0.6, small_animals = 0.35, raptors = 0.25, wind = 0.35 }
+animate = [0.3, 0.12]
+distance = [0.3, 1.0]
+needs = ["forest_birds"]
+
+[[preset]]
+id = "steppe"
+name_en = "Steppe Noon"
+name_ru = "Полдень в степи"
+mode = "full"
+time_of_day = "day"
+moods = { warm = 0.7, ethereal = 0.3 }
+params = { brightness = 0.7, drone = 0.3 }
+activity = { small_animals = 0.6, raptors = 0.45, insects = 0.6, wind = 0.45 }
+animate = [0.3, 0.15]
+distance = [0.3, 1.0]
+needs = ["small_animals"]
+
+[[preset]]
+id = "wild_wetlands"
+name_en = "Wild Wetlands (sounds only)"
+name_ru = "Дикие плавни (только звуки)"
+mode = "samples"
+time_of_day = "dawn"
+moods = { calm = 1.0 }
+activity = { waterbirds = 0.8, marsh = 0.5, raptors = 0.2, forest_birds = 0.2 }
+distance = [0.3, 1.0]
+needs = ["waterbirds", "marsh"]

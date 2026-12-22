@@ -1,0 +1,13 @@
+{
+  "text": "A single seagull calling a few times while flying over the shore, no waves, isolated, no background ambience, one-shot",
+  "duration_seconds": 4.0,
+  "prompt_influence": 0.5,
+  "loop": false,
+  "model_id": "eleven_text_to_sound_v3",
+  "id": "gull",
+  "variant": 2,
+  "category": "sea",
+  "kind": "event",
+  "output_format": "mp3_44100_128",
+  "generated_at": "2026-11-28T08:25:08+00:00"
+}

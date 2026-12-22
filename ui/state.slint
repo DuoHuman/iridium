@@ -1,0 +1,281 @@
+// Shared UI state: one instance per window (main + mini), both filled by Rust
+// from the single `App` state — the windows never own playback state.
+// spec://vibe#gui-redesign
+
+export struct SliderRow {
+    key: int,
+    label: string,
+    value: float,
+    enabled: bool,
+    overridden: bool,
+    hint: string,
+    note: string,
+}
+
+export struct WorldItem {
+    id: string,
+    name: string,
+    tags: string,
+    cover: image,
+    selected: bool,
+    playing: bool,
+    favorite: bool,
+    user: bool,
+}
+
+export struct ProductItem {
+    name: string,
+    blurb: string,
+    has-video: bool,
+}
+
+export struct EventRow {
+    time: string,
+    name: string,
+}
+
+export struct KeyValue {
+    key: string,
+    value: string,
+    dim: bool,
+}
+
+/// Point on a radar / map in 0..1 coordinates of its square.
+export struct MapPoint {
+    x: float,
+    y: float,
+    label: string,
+    value: string,
+    lx: float,
+    ly: float,
+    strong: bool,
+}
+
+export global AppState {
+    // ── navigation ──
+    in-out property <int> page: 0; // 0 immersion, 1 worlds, 2 studio, 3 settings
+    in-out property <int> studio-tab: 0;
+    in property <bool> fullscreen;
+    in property <bool> controls-visible: true;
+    // ── playback (shared by dock, fullscreen, mini) ──
+    in property <int> transport: 2; // 0 playing, 1 paused, 2 stopped
+    in property <string> state-text;
+    in property <string> elapsed: "00:00:00";
+    in property <[float]> level-history;
+    in property <[string]> mode-names;
+    in property <[string]> mode-tips;
+    in property <int> mode-index;
+    in property <float> master: 0.5;
+    in property <bool> muted;
+    in property <float> variety: 0.5;
+    in property <float> morph-progress: -1;
+    in property <bool> engine-ok: true;
+    // ── active world ──
+    in property <string> world-id;
+    in property <string> world-name;
+    in property <string> world-collection;
+    in property <string> world-subtitle;
+    in property <string> world-blurb;
+    in property <[string]> world-chips;
+    in property <image> world-thumb;
+    // ── scene ──
+    in property <bool> scene-cover-mode;
+    in property <image> scene-cover;
+    in property <image> scene-particles;
+    in property <float> cam-zoom: 1.06;
+    in property <float> cam-x;
+    in property <float> cam-y;
+    in property <float> scene-dim;
+    in property <float> flash;
+    in property <image> viz;
+    /// false: the Immersion scene is a still image of the current world (spec://vibe#gui-redesign)
+    in property <bool> animation: true;
+    in property <image> scene-still;
+    // ── worlds ──
+    in property <[WorldItem]> worlds;
+    /// ambient presets under the worlds (spec://vibe#ambients); id "" = the world's own
+    in property <[WorldItem]> ambients;
+    in property <int> section: 0;
+    in property <int> tag: -1;
+    in-out property <string> query;
+    in property <[string]> section-names;
+    in property <[string]> tag-names;
+    in property <string> worlds-count;
+    // ── studio ──
+    in property <string> draft-base-name;
+    in property <bool> draft-dirty;
+    in property <bool> draft-base-user;
+    in property <[SliderRow]> mood-rows;
+    in property <string> radar-path;
+    in property <[MapPoint]> radar-points;
+    in-out property <bool> radar-list;
+    in property <[string]> tod-names;
+    in property <int> tod-index;
+    in property <bool> tod-auto;
+    in property <float> synth-level: 1;
+    in property <float> samples-level: 1;
+    in property <[SliderRow]> ambient-rows;
+    in property <[SliderRow]> voice-rows;
+    in property <[SliderRow]> space-rows;
+    in property <[SliderRow]> expert-rows;
+    in property <[SliderRow]> sound-rows;
+    in-out property <string> sound-filter;
+    in property <float> distance-near;
+    in property <float> distance-far;
+    in property <float> animate-depth;
+    in property <float> animate-rate;
+    in property <bool> auto-on;
+    in property <float> auto-min: 5;
+    in property <float> morph-sec: 15;
+    in property <[EventRow]> events;
+    in property <string> events-total;
+    in property <string> last-event;
+    in property <[KeyValue]> diagnostics;
+    in property <[MapPoint]> space-points;
+    // ── settings ──
+    in property <int> lang-index;
+    in property <[string]> style-names;
+    in property <int> style-index;
+    in property <int> fps-index;
+    in property <bool> reduced-motion;
+    in property <bool> close-to-tray;
+    in property <bool> mini-on-top;
+    in property <bool> restore-session;
+    in property <bool> ask-world-ambient;
+    in property <[string]> devices;
+    in property <int> device-index;
+    in property <string> device-label;
+    in property <string> device-current;
+    in-out property <string> lat;
+    in-out property <string> lon;
+    in-out property <string> sun-shift;
+    in property <string> sun-info;
+    in-out property <bool> start-on;
+    in-out property <string> start-time;
+    in-out property <bool> stop-on;
+    in-out property <string> stop-time;
+    in property <[string]> stop-action-names;
+    in-out property <int> stop-action-index;
+    in property <[string]> sleep-names;
+    in property <int> sleep-index;
+    in property <bool> autostart;
+    in property <bool> autostart-play;
+    in-out property <string> user-dirs;
+    in property <string> user-info;
+    in property <[KeyValue]> hotkeys;
+    // ── resources (spec://vibe#resource-updates) / about (spec://vibe#about) ──
+    in property <[KeyValue]> res-packs;
+    in-out property <string> res-url;
+    in property <bool> res-auto-check;
+    in property <bool> user-cache;
+    in property <string> res-status;
+    in property <float> res-progress: -1; // 0..1 while downloading, -1 hidden
+    in property <bool> res-busy;
+    in property <bool> res-can-download;
+    in property <string> about-version;
+    in property <string> about-engine;
+    /// DuoHuman AI products banner (appears from time to time, spec://vibe#promo)
+    in property <bool> promo-visible;
+    /// seconds until the banner can be closed (0 = now)
+    in property <int> promo-lock;
+    in property <[ProductItem]> promo-items;
+    in property <int> promo-slide;
+    /// Dev/screenshot hook: bumping it scrolls Settings to the top.
+    in property <int> settings-scroll-top;
+    /// Dev/screenshot hook: bumping it scrolls Settings to the bottom.
+    in property <int> settings-scroll-end;
+    in property <int> worlds-scroll-end;
+    // ── dialog / toast ──
+    in property <int> dialog: 0; // 0 none, 1 confirm, 2 name input
+    in property <string> dialog-title;
+    in property <string> dialog-text;
+    in property <string> dialog-a; // primary
+    in property <string> dialog-b; // secondary (empty = hidden)
+    in property <string> dialog-c; // cancel
+    in property <bool> dialog-a-danger;
+    in-out property <string> dialog-input;
+    in property <string> dialog-error;
+    in property <string> toast;
+    // ── onboarding (spec://vibe#onboarding) ──
+    in property <bool> onboarding;
+    in-out property <int> onboarding-step;
+    in property <[image]> onboarding-images;
+
+    // navigation / playback
+    callback navigate(int);
+    callback play-pause();
+    callback stop();
+    callback mode-selected(int);
+    callback master-changed(float);
+    callback mute-toggled();
+    callback variety-changed(float);
+    callback toggle-fullscreen();
+    callback animation-toggled();
+    callback open-mini();
+    callback restore-main();
+    callback close-mini();
+    callback pointer-activity();
+    // worlds
+    callback world-clicked(string);
+    callback ambient-clicked(string);
+    callback world-play(string);
+    callback world-favorite(string);
+    callback world-studio(string);
+    callback world-duplicate(string);
+    callback world-rename(string);
+    callback world-delete(string);
+    callback create-world();
+    callback section-picked(int);
+    callback tag-picked(int);
+    callback query-changed(string);
+    // studio
+    callback studio-reset();
+    callback studio-save();
+    callback mood-changed(int, float);
+    callback radar-drag(float, float, int); // x, y in -1..1 around the centre; 0 press, 1 move
+    callback param-changed(int, float);
+    callback param-reset(int);
+    callback activity-changed(int, float);
+    callback sound-filter-changed(string);
+    callback tod-selected(int);
+    callback distance-changed(float, float);
+    callback animate-changed(float, float);
+    callback synth-level-changed(float);
+    callback samples-level-changed(float);
+    callback auto-changed(bool);
+    callback auto-min-changed(float);
+    callback morph-changed(float);
+    callback generate();
+    // settings
+    callback lang-selected(int);
+    callback style-selected(int);
+    callback fps-selected(int);
+    callback reduced-motion-changed(bool);
+    callback close-to-tray-changed(bool);
+    callback mini-on-top-changed(bool);
+    callback restore-session-changed(bool);
+    callback ask-world-ambient-changed(bool);
+    callback device-picked(int);
+    callback tod-auto-changed(bool);
+    callback location-changed(string, string, string);
+    callback schedule-changed();
+    callback sleep-picked(int);
+    callback autostart-changed(bool, bool);
+    callback user-dirs-apply(string);
+    callback open-user-folder();
+    callback res-url-changed(string);
+    callback res-check();
+    callback res-download();
+    callback res-auto-check-changed(bool);
+    callback user-cache-changed(bool);
+    callback open-data-folder();
+    callback open-website();
+    callback promo-open();
+    callback promo-go(int);
+    callback promo-dismiss();
+    callback promo-video();
+    callback onboarding-done();
+    callback onboarding-show();
+    // dialog
+    callback dialog-answer(int, string); // 0 primary, 1 secondary, 2 cancel
+}

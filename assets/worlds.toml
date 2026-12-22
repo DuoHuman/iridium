@@ -1,0 +1,247 @@
+# iridium — метаданные миров для каталога «Миры». spec://vibe#gui-redesign
+# Ключ — id пресета из presets.toml. Аудиопресеты здесь не меняются.
+# cover: имя файла в assets/covers/ без расширения (сцена <cover>.jpg, карточка <cover>_card.jpg);
+# card: обложка карточки assets/covers/cards/<card>.jpg (iridium_worlds_addon); без cover она же сцена;
+#        без cover — процедурная обложка по настроениям мира.
+# tags: nature | focus | rest | city | space  (редакторские категории, не медицинские обещания)
+
+[[world]]
+id = "rainy_night"
+cover = "rain_night"
+tags = ["nature", "rest"]
+collection_en = "Rain"
+collection_ru = "Дожди"
+blurb_en = "Steady rain on the forest, a wolf far away"
+blurb_ru = "Ровный дождь над лесом, где-то далеко волк"
+
+[[world]]
+id = "thunderstorm"
+cover = "thunder"
+tags = ["nature"]
+collection_en = "Rain"
+collection_ru = "Дожди"
+blurb_en = "Heavy rain and thunder rolling over the hills"
+blurb_ru = "Ливень и раскаты грома над холмами"
+
+[[world]]
+id = "forest_morning"
+cover = "forest_sun"
+tags = ["nature", "focus"]
+collection_en = "Northern landscapes"
+collection_ru = "Северные ландшафты"
+blurb_en = "Birds waking up, a stream in the mist"
+blurb_ru = "Просыпаются птицы, ручей в тумане"
+
+[[world]]
+id = "summer_meadow"
+cover = "meadow"
+tags = ["nature", "focus"]
+collection_en = "Fields"
+collection_ru = "Поля"
+blurb_en = "Grasshoppers, a light breeze, warm air"
+blurb_ru = "Кузнечики, лёгкий ветер, тёплый воздух"
+
+[[world]]
+id = "winter_blizzard"
+cover = "blizzard"
+tags = ["nature", "rest"]
+collection_en = "Winter"
+collection_ru = "Зима"
+blurb_en = "Snow storm behind the walls"
+blurb_ru = "Метель за стенами"
+
+[[world]]
+id = "wolves_in_snow"
+cover = "wolves"
+tags = ["nature"]
+collection_en = "Winter"
+collection_ru = "Зима"
+blurb_en = "Wide snowy space, wolves calling"
+blurb_ru = "Снежный простор, перекличка волков"
+
+[[world]]
+id = "campfire_night"
+cover = "campfire"
+tags = ["nature", "rest"]
+collection_en = "Night"
+collection_ru = "Ночь"
+blurb_en = "Crackling fire, crickets, warm tape haze"
+blurb_ru = "Треск костра, сверчки, тёплая ленточная дымка"
+
+[[world]]
+id = "night_pond"
+cover = "pond"
+tags = ["nature", "rest"]
+collection_en = "Night"
+collection_ru = "Ночь"
+blurb_en = "Frogs and insects by still water"
+blurb_ru = "Лягушки и насекомые у тихой воды"
+
+[[world]]
+id = "village_day"
+cover = "village"
+tags = ["nature", "focus"]
+collection_en = "Fields"
+collection_ru = "Поля"
+blurb_en = "Countryside afternoon, distant yard sounds"
+blurb_ru = "Деревенский день, далёкие звуки двора"
+
+[[world]]
+id = "city_night"
+cover = "night_city"
+tags = ["city"]
+collection_en = "City"
+collection_ru = "Город"
+blurb_en = "City hum through the rain, tape textures"
+blurb_ru = "Гул города сквозь дождь, ленточные текстуры"
+
+[[world]]
+id = "rainy_cafe"
+cover = "cafe"
+tags = ["city", "focus"]
+collection_en = "City"
+collection_ru = "Город"
+blurb_en = "Murmur of a café and rain on the window"
+blurb_ru = "Гул кафе и дождь по стеклу"
+
+[[world]]
+id = "stream_meditation"
+cover = "stream"
+tags = ["nature", "rest"]
+collection_en = "Water"
+collection_ru = "Вода"
+blurb_en = "A stream, bells and a quiet forest"
+blurb_ru = "Ручей, колокольчики и тихий лес"
+
+[[world]]
+id = "deep_space"
+cover = "space"
+tags = ["space", "rest"]
+collection_en = "Space"
+collection_ru = "Космос"
+blurb_en = "Vast reverberant drones"
+blurb_ru = "Огромные гулкие дроны"
+
+[[world]]
+id = "tape_dreams"
+cover = "waves"
+tags = ["space", "focus"]
+collection_en = "Abstract"
+collection_ru = "Абстракции"
+blurb_en = "Warm wobbling tape loops"
+blurb_ru = "Тёплые плывущие ленточные петли"
+
+[[world]]
+id = "dark_drone"
+tags = ["space"]
+collection_en = "Abstract"
+collection_ru = "Абстракции"
+blurb_en = "Low dark drone with noise"
+blurb_ru = "Низкий тёмный гул с шумом"
+
+[[world]]
+id = "glass_bells"
+tags = ["space", "focus"]
+collection_en = "Abstract"
+collection_ru = "Абстракции"
+blurb_en = "Cold glass resonances"
+blurb_ru = "Холодные стеклянные резонансы"
+
+[[world]]
+id = "focus"
+cover = "aurora"
+tags = ["focus"]
+collection_en = "For focus"
+collection_ru = "Для фокуса"
+blurb_en = "Soft pad and light rain, few distractions"
+blurb_ru = "Мягкий пэд и лёгкий дождь, без отвлечений"
+
+[[world]]
+id = "sleep"
+cover = "aurora_waves"
+tags = ["rest"]
+collection_en = "For rest"
+collection_ru = "Для отдыха"
+blurb_en = "Dark, quiet, steady rain"
+blurb_ru = "Темно, тихо, ровный дождь"
+
+[[world]]
+id = "pure_rain"
+cover = "rain"
+tags = ["nature", "rest", "focus"]
+collection_en = "Rain"
+collection_ru = "Дожди"
+blurb_en = "Just rain, no music"
+blurb_ru = "Только дождь, без музыки"
+
+[[world]]
+id = "wild_night"
+cover = "valley"
+tags = ["nature"]
+collection_en = "Night"
+collection_ru = "Ночь"
+blurb_en = "Forest at night, only natural sounds"
+blurb_ru = "Ночной лес, только природные звуки"
+
+[[world]]
+id = "lake_dawn"
+cover = "mist_lake"
+tags = ["nature", "rest"]
+collection_en = "Water"
+collection_ru = "Вода"
+blurb_en = "Waterbirds over a misty lake"
+blurb_ru = "Водоплавающие над туманным озером"
+
+[[world]]
+id = "seashore"
+cover = "sea"
+tags = ["nature", "rest"]
+collection_en = "Water"
+collection_ru = "Вода"
+blurb_en = "Waves, gulls and wind"
+blurb_ru = "Волны, чайки и ветер"
+
+[[world]]
+id = "nightingale_night"
+cover = "fireflies"
+tags = ["nature", "rest"]
+collection_en = "Night"
+collection_ru = "Ночь"
+blurb_en = "Nightingales over a warm night"
+blurb_ru = "Соловьи тёплой ночью"
+
+[[world]]
+id = "marshland"
+cover = "lake"
+tags = ["nature"]
+collection_en = "Water"
+collection_ru = "Вода"
+blurb_en = "Marsh at dusk, frogs and birds"
+blurb_ru = "Болото в сумерках, лягушки и птицы"
+
+[[world]]
+id = "taiga"
+cover = "taiga"
+tags = ["nature", "focus"]
+collection_en = "Northern landscapes"
+collection_ru = "Северные ландшафты"
+blurb_en = "Cold forest, birds, distant wind"
+blurb_ru = "Холодный лес, птицы, далёкий ветер"
+
+[[world]]
+id = "steppe"
+cover = "steppe"
+tags = ["nature"]
+collection_en = "Fields"
+collection_ru = "Поля"
+blurb_en = "Hot steppe, birds of prey, wind"
+blurb_ru = "Жаркая степь, хищные птицы, ветер"
+
+[[world]]
+id = "wild_wetlands"
+cover = "marshes"
+tags = ["nature"]
+collection_en = "Water"
+collection_ru = "Вода"
+blurb_en = "Wild wetlands, only natural sounds"
+blurb_ru = "Дикие плавни, только природные звуки"

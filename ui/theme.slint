@@ -1,0 +1,55 @@
+// iridium design tokens. spec://vibe#gui-redesign
+// Widgets use only these semantic names: no ad-hoc colours.
+
+export global Theme {
+    // surfaces
+    out property <color> bg: #101A18;
+    out property <color> chrome: #14211E;
+    out property <color> surface: #1B2A25;
+    out property <color> raised: #24372E;
+    out property <color> border: #34483E;
+    out property <color> track: #0D1714;
+    // content
+    out property <color> accent: #B3CBA9;
+    out property <color> accent-hover: #C4D9BA;
+    out property <color> accent-pressed: #9FB995;
+    out property <color> on-accent: #172C20;
+    out property <color> text: #E2EBE4;
+    out property <color> text-secondary: #A3B5AA;
+    // #789087 is 4.5:1 on bg only for large text — dim text is lifted a bit for AA on surfaces
+    out property <color> text-dim: #8AA197;
+    out property <color> disabled: #5B6E66;
+    out property <color> focus: #D8E8CF;
+    out property <color> error: #E59A8C;
+    out property <color> warning: #E2C17D;
+    // states
+    out property <color> hover: #2B4136;
+    out property <color> pressed: #1F3129;
+    out property <color> selected: #2C4437;
+    // scene overlays
+    out property <color> scrim: #101A18;
+    // spacing (logical px)
+    out property <length> s1: 4px;
+    out property <length> s2: 8px;
+    out property <length> s3: 12px;
+    out property <length> s4: 16px;
+    out property <length> s5: 24px;
+    out property <length> s6: 32px;
+    out property <length> s7: 40px;
+    // radii
+    out property <length> r-control: 8px;
+    out property <length> r-panel: 12px;
+    out property <length> r-chip: 16px;
+    // sizes
+    out property <length> control-h: 38px;
+    out property <length> hit-min: 32px;
+    out property <length> play-size: 52px;
+    // type
+    out property <length> fs-small: 12px;
+    out property <length> fs-secondary: 13px;
+    out property <length> fs-body: 15px;
+    out property <length> fs-panel-title: 19px;
+    out property <length> fs-page-title: 32px;
+    out property <length> fs-world: 64px;
+    out property <length> icon-stroke: 1.75px;
+}

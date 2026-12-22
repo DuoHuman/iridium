@@ -1,0 +1,52 @@
+# iridium: a standalone Cargo workspace. spec://vibe#packaging
+[workspace]
+members = [".", "crates/vibe-engine"]
+default-members = [".", "crates/vibe-engine"]
+resolver = "2"
+
+[package]
+name = "dh-vibe"
+version = "0.1.0"
+edition = "2021"
+authors = ["DuoHuman"]
+license = "MIT"
+description = "iridium: living worlds of sound, an endless generative ambient player for Windows"
+repository = "https://github.com/DuoHuman/iridium"
+
+# GUI (Slint) on top of vibe-engine. spec://vibe#gui
+[dependencies]
+vibe-engine = { path = "crates/vibe-engine" }
+slint = { version = "1.15", features = ["unstable-winit-030"] }
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+directories = "5.0"
+sys-locale = "0.3"
+tray-icon = "0.21"
+chrono = "0.4"
+png = "0.17"
+# decode artwork from the encrypted core pack (spec://vibe#resource-packs)
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+# resource downloads (spec://vibe#resource-updates)
+ureq = { version = "2.12", default-features = false, features = ["tls"] }
+sha2 = "0.10"
+serde_json = "1"
+thiserror = "1"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.55"
+
+[build-dependencies]
+slint-build = "1.15"
+
+[[bin]]
+name = "dhvibe"
+path = "src/main.rs"
+
+# DSP в debug иначе не успевает за realtime (≈0.9x). Оптимизируем зависимости и чуть-чуть свой код.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3

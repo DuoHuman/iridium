@@ -1,0 +1,13 @@
+{
+  "text": "Small waterfall heard from a short distance in a forest, steady soft rushing water splashing over rocks, no birds, no music, no voices, seamless ambience loop",
+  "duration_seconds": 22.0,
+  "prompt_influence": 0.5,
+  "loop": true,
+  "model_id": "eleven_text_to_sound_v3",
+  "id": "stream",
+  "variant": 3,
+  "category": "water",
+  "kind": "bed",
+  "output_format": "mp3_44100_128",
+  "generated_at": "2026-11-28T08:24:48+00:00"
+}

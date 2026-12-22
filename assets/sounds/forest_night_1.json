@@ -1,0 +1,13 @@
+{
+  "text": "Quiet forest at night, faint rustling and distant insects, dark and still, seamless ambience loop",
+  "duration_seconds": 25.0,
+  "prompt_influence": 0.5,
+  "loop": true,
+  "model_id": "eleven_text_to_sound_v3",
+  "id": "forest_night",
+  "variant": 1,
+  "category": "forest",
+  "kind": "bed",
+  "output_format": "mp3_44100_128",
+  "generated_at": "2026-11-27T09:31:14+00:00"
+}

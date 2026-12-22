@@ -1,0 +1,747 @@
+// Studio: one editor, six tabs; edits are a live draft of the active world. spec://vibe#gui-redesign
+import { LineEdit, ScrollView } from "std-widgets.slint";
+import { Theme } from "theme.slint";
+import { AppState, SliderRow, MapPoint } from "state.slint";
+import { Icon, IconBtn, Btn, Panel, ValueRow, Segmented, Toggle, SectionLabel, KeyValueRow } from "components.slint";
+
+component TabBar inherits Rectangle {
+    in property <[string]> items;
+    in property <int> index;
+    callback picked(int);
+    height: 44px;
+    accessible-role: tab-list;
+    HorizontalLayout {
+        spacing: 12px;
+        for it[i] in root.items: Rectangle {
+            horizontal-stretch: 1;
+            border-radius: Theme.r-control;
+            background: i == root.index ? Theme.selected : ta.has-hover ? Theme.hover : transparent;
+            border-width: 1px;
+            border-color: i == root.index ? Theme.accent : Theme.border;
+            accessible-role: tab;
+            accessible-label: it;
+            accessible-checked: i == root.index;
+            accessible-action-default => { root.picked(i); }
+            fs := FocusScope {
+                key-pressed(e) => {
+                    if (e.text == Key.Return || e.text == " ") { root.picked(i); return accept; }
+                    if (e.text == Key.RightArrow) { root.picked(min(i + 1, root.items.length - 1)); return accept; }
+                    if (e.text == Key.LeftArrow) { root.picked(max(i - 1, 0)); return accept; }
+                    return reject;
+                }
+            }
+            ta := TouchArea {
+                mouse-cursor: pointer;
+                clicked => { root.picked(i); }
+            }
+            Text {
+                text: it;
+                color: i == root.index ? Theme.text : Theme.text-secondary;
+                font-size: Theme.fs-body;
+                font-weight: i == root.index ? 600 : 400;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+                overflow: elide;
+            }
+            Rectangle {
+                border-radius: Theme.r-control;
+                border-width: fs.has-focus ? 2px : 0px;
+                border-color: Theme.focus;
+            }
+        }
+    }
+}
+
+component Hint inherits Text {
+    color: Theme.text-dim;
+    font-size: Theme.fs-small;
+    wrap: word-wrap;
+}
+
+component ParamList inherits VerticalLayout {
+    in property <[SliderRow]> rows;
+    in property <bool> resettable: true;
+    spacing: 4px;
+    for r in root.rows: ValueRow {
+        label: r.label;
+        hint: r.hint;
+        note: r.note;
+        value: r.value;
+        enabled: r.enabled;
+        overridden: r.overridden;
+        show-reset: root.resettable;
+        reset-tip: @tr("Back to auto: the value follows the mood mix again");
+        moved(v) => { AppState.param-changed(r.key, v); }
+        reset => { AppState.param-reset(r.key); }
+    }
+}
+
+// ── Atmosphere ──
+component Radar inherits Rectangle {
+    property <length> side: min(root.width, root.height);
+    property <length> ox: (root.width - self.side) / 2;
+    property <length> oy: (root.height - self.side) / 2;
+    // grid: three hexagons + axes (viewbox 200, centre 100, r 70)
+    Path {
+        x: root.ox;
+        y: root.oy;
+        width: root.side;
+        height: root.side;
+        viewbox-width: 200;
+        viewbox-height: 200;
+        stroke: Theme.border;
+        stroke-width: 1px;
+        commands: "M100 30 L160.6 65 L160.6 135 L100 170 L39.4 135 L39.4 65 Z M100 53.3 L140.4 76.7 L140.4 123.3 L100 146.7 L59.6 123.3 L59.6 76.7 Z M100 76.7 L120.2 88.3 L120.2 111.7 L100 123.3 L79.8 111.7 L79.8 88.3 Z M100 100 L100 30 M100 100 L160.6 65 M100 100 L160.6 135 M100 100 L100 170 M100 100 L39.4 135 M100 100 L39.4 65";
+    }
+    Path {
+        x: root.ox;
+        y: root.oy;
+        width: root.side;
+        height: root.side;
+        viewbox-width: 200;
+        viewbox-height: 200;
+        fill: #B3CBA933;
+        stroke: Theme.accent;
+        stroke-width: 1.5px;
+        commands: AppState.radar-path;
+    }
+    for p in AppState.radar-points: Rectangle {
+        x: root.ox + p.x * root.side - 5px;
+        y: root.oy + p.y * root.side - 5px;
+        width: 10px;
+        height: 10px;
+        border-radius: 5px;
+        background: Theme.accent;
+    }
+    for p in AppState.radar-points: VerticalLayout {
+        x: root.ox + p.lx * root.side - 50px;
+        y: root.oy + p.ly * root.side - 20px;
+        width: 100px;
+        height: 40px;
+        alignment: center;
+        Text {
+            text: p.label;
+            color: Theme.text;
+            font-size: Theme.fs-secondary;
+            horizontal-alignment: center;
+        }
+        Text {
+            text: p.value;
+            color: Theme.text-secondary;
+            font-size: Theme.fs-small;
+            horizontal-alignment: center;
+        }
+    }
+    // drag along an axis (nearest axis picked on press) — enhancement; exact sliders are one click away
+    TouchArea {
+        x: root.ox;
+        y: root.oy;
+        width: root.side;
+        height: root.side;
+        mouse-cursor: crosshair;
+        pointer-event(e) => {
+            if (e.kind == PointerEventKind.down) {
+                AppState.radar-drag((self.mouse-x - self.width / 2) / (self.width * 0.35), (self.mouse-y - self.height / 2) / (self.height * 0.35), 0);
+            }
+        }
+        moved => {
+            if (self.pressed) {
+                AppState.radar-drag((self.mouse-x - self.width / 2) / (self.width * 0.35), (self.mouse-y - self.height / 2) / (self.height * 0.35), 1);
+            }
+        }
+    }
+}
+
+component TodCard inherits Rectangle {
+    in property <string> text;
+    in property <string> icon;
+    in property <bool> selected;
+    callback clicked();
+    height: 92px;
+    horizontal-stretch: 1;
+    border-radius: Theme.r-control;
+    background: root.selected ? Theme.selected : ta.has-hover ? Theme.hover : Theme.bg;
+    border-width: root.selected ? 2px : 1px;
+    border-color: root.selected ? Theme.accent : (fs.has-focus ? Theme.focus : Theme.border);
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-checked: root.selected;
+    accessible-action-default => { root.clicked(); }
+    fs := FocusScope {
+        key-pressed(e) => {
+            if (e.text == Key.Return || e.text == " ") { root.clicked(); return accept; }
+            return reject;
+        }
+    }
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+    VerticalLayout {
+        alignment: center;
+        spacing: 8px;
+        HorizontalLayout {
+            alignment: center;
+            Icon { name: root.icon; width: 24px; height: 24px; color: root.selected ? Theme.accent : Theme.text-secondary; }
+        }
+        Text {
+            text: root.text;
+            color: Theme.text;
+            font-size: Theme.fs-body;
+            font-weight: root.selected ? 600 : 400;
+            horizontal-alignment: center;
+        }
+    }
+    if root.selected: Rectangle {
+        x: parent.width - 22px;
+        y: 8px;
+        width: 14px;
+        height: 14px;
+        Icon { name: "check"; width: 14px; height: 14px; color: Theme.accent; }
+    }
+}
+
+component AtmosphereTab inherits Rectangle {
+    in property <bool> stack;
+    GridLayout {
+        spacing: 20px;
+        Panel {
+            row: 0;
+            col: 0;
+            rowspan: root.stack ? 1 : 2;
+            title: @tr("Atmosphere character");
+            subtitle: @tr("Independent mood weights — not normalised to 100");
+            if !AppState.radar-list: Radar {
+                vertical-stretch: 1;
+                min-height: 220px;
+            }
+            if AppState.radar-list: VerticalLayout {
+                vertical-stretch: 1;
+                spacing: 2px;
+                for r in AppState.mood-rows: ValueRow {
+                    label: r.label;
+                    hint: r.hint;
+                    value: r.value;
+                    enabled: r.enabled;
+                    moved(v) => { AppState.mood-changed(r.key, v); }
+                }
+            }
+            HorizontalLayout {
+                spacing: 12px;
+                Btn {
+                    text: AppState.radar-list ? @tr("Radar") : @tr("Exact values");
+                    icon: AppState.radar-list ? "sparkle" : "sliders";
+                    tooltip: @tr("Switch between the radar and six exact sliders");
+                    clicked => { AppState.radar-list = !AppState.radar-list; }
+                }
+            }
+        }
+        Panel {
+            row: root.stack ? 1 : 0;
+            col: root.stack ? 0 : 1;
+            title: @tr("Time of day");
+            subtitle: AppState.tod-auto ? @tr("Follows the clock now; picking one by hand switches the clock off") : @tr("Light and which sound events can happen");
+            HorizontalLayout {
+                spacing: 10px;
+                for n[i] in AppState.tod-names: TodCard {
+                    text: n;
+                    icon: i == 0 ? "dawn" : i == 1 ? "sun" : i == 2 ? "dusk" : "moon";
+                    selected: AppState.tod-index == i;
+                    clicked => { AppState.tod-selected(i); }
+                }
+            }
+            Rectangle { vertical-stretch: 1; }
+        }
+        Panel {
+            row: root.stack ? 2 : 1;
+            col: root.stack ? 0 : 1;
+            title: @tr("Sound layers");
+            subtitle: @tr("Balance of the generated ambient and natural sounds");
+            ValueRow {
+                label: @tr("Nature sounds");
+                note: @tr("app-wide level, not saved with the world");
+                value: AppState.samples-level;
+                maximum: 1.5;
+                suffix: "%";
+                moved(v) => { AppState.samples-level-changed(v); }
+            }
+            ValueRow {
+                label: @tr("Ambient");
+                note: @tr("app-wide level, not saved with the world");
+                value: AppState.synth-level;
+                maximum: 1.5;
+                suffix: "%";
+                moved(v) => { AppState.synth-level-changed(v); }
+            }
+            ValueRow {
+                label: @tr("Variability");
+                hint: @tr("How much the world changes by itself: activity drift, swells, pitch and key changes");
+                value: AppState.variety;
+                moved(v) => { AppState.variety-changed(v); }
+            }
+            Rectangle { vertical-stretch: 1; }
+        }
+    }
+}
+
+// ── Nature ──
+component NatureTab inherits Rectangle {
+    in property <bool> stack;
+    GridLayout {
+        spacing: 20px;
+        Panel {
+            row: 0;
+            col: 0;
+            horizontal-stretch: 2;
+            title: @tr("Nature sound mixer");
+            subtitle: @tr("Values are source weights (how often and how present), not exact loudness");
+            HorizontalLayout {
+                spacing: 8px;
+                VerticalLayout {
+                    alignment: center;
+                    Icon { name: "search"; width: 18px; height: 18px; color: Theme.text-secondary; }
+                }
+                LineEdit {
+                    text <=> AppState.sound-filter;
+                    placeholder-text: @tr("Filter sources");
+                    font-size: Theme.fs-secondary;
+                    edited(t) => { AppState.sound-filter-changed(t); }
+                }
+            }
+            sv := ScrollView {
+                vertical-stretch: 1;
+                min-height: 200px;
+                VerticalLayout {
+                    width: sv.visible-width;
+                    padding-left: 12px;
+                    padding-right: 14px;
+                    spacing: 2px;
+                    for r in AppState.sound-rows: ValueRow {
+                        label: r.label;
+                        hint: r.hint;
+                        note: r.note;
+                        value: r.value;
+                        enabled: r.enabled;
+                        label-width: 190px;
+                        moved(v) => { AppState.activity-changed(r.key, v); }
+                    }
+                    if AppState.sound-rows.length == 0: Text {
+                        text: @tr("No sources match the filter");
+                        color: Theme.text-secondary;
+                        font-size: Theme.fs-body;
+                        height: 40px;
+                        vertical-alignment: center;
+                    }
+                }
+            }
+        }
+        Panel {
+            row: root.stack ? 1 : 0;
+            col: root.stack ? 0 : 1;
+            horizontal-stretch: 1;
+            min-width: 300px;
+            title: @tr("Scene context");
+            subtitle: @tr("Current world configuration");
+            Rectangle {
+                height: 150px;
+                border-radius: Theme.r-control;
+                clip: true;
+                Image {
+                    source: AppState.world-thumb;
+                    width: parent.width;
+                    height: parent.height;
+                    image-fit: cover;
+                }
+            }
+            Text {
+                text: AppState.world-name;
+                color: Theme.text;
+                font-size: 22px;
+                font-weight: 600;
+                overflow: elide;
+            }
+            Text {
+                text: AppState.world-subtitle;
+                color: Theme.text-secondary;
+                font-size: Theme.fs-secondary;
+                wrap: word-wrap;
+            }
+            SectionLabel { text: @tr("DISTANCE"); height: 28px; vertical-alignment: bottom; }
+            ValueRow {
+                label: @tr("Near");
+                label-width: 90px;
+                hint: @tr("How close events can sound (same value as in the Space tab)");
+                value: AppState.distance-near;
+                moved(v) => { AppState.distance-changed(v, AppState.distance-far); }
+            }
+            ValueRow {
+                label: @tr("Far");
+                label-width: 90px;
+                hint: @tr("How far events can sound (same value as in the Space tab)");
+                value: AppState.distance-far;
+                moved(v) => { AppState.distance-changed(AppState.distance-near, v); }
+            }
+            ValueRow {
+                label: @tr("Level");
+                label-width: 90px;
+                note: @tr("not saved with the world");
+                value: AppState.samples-level;
+                maximum: 1.5;
+                suffix: "%";
+                moved(v) => { AppState.samples-level-changed(v); }
+            }
+        }
+    }
+}
+
+// ── Ambient ──
+component AmbientTab inherits Rectangle {
+    in property <bool> stack;
+    GridLayout {
+        spacing: 20px;
+        Panel {
+            row: 0;
+            col: 0;
+            horizontal-stretch: 2;
+            title: @tr("Sound character");
+            subtitle: @tr("Parameters of the generative synthesis; ↺ returns a value to the mood mix");
+            sv := ScrollView {
+                vertical-stretch: 1;
+                VerticalLayout {
+                    width: sv.visible-width;
+                    padding-left: 12px;
+                    padding-right: 14px;
+                    spacing: 2px;
+                    ParamList { rows: AppState.ambient-rows; }
+                    SectionLabel { text: @tr("SYNTH VOICES"); height: 34px; vertical-alignment: bottom; }
+                    ParamList { rows: AppState.voice-rows; }
+                }
+            }
+        }
+        Panel {
+            row: root.stack ? 1 : 0;
+            col: root.stack ? 0 : 1;
+            horizontal-stretch: 1;
+            min-width: 300px;
+            title: @tr("Sound field");
+            subtitle: @tr("Illustration driven by the live sound — not an FFT analyser");
+            Rectangle {
+                min-height: 160px;
+                vertical-stretch: 1;
+                border-radius: Theme.r-control;
+                clip: true;
+                background: Theme.track;
+                Image {
+                    source: AppState.viz;
+                    width: parent.width;
+                    height: parent.height;
+                    image-fit: cover;
+                }
+            }
+            ValueRow {
+                label: @tr("Ambient level");
+                label-width: 120px;
+                note: @tr("not saved with the world");
+                value: AppState.synth-level;
+                maximum: 1.5;
+                suffix: "%";
+                moved(v) => { AppState.synth-level-changed(v); }
+            }
+            Hint { text: @tr("Tape and feedback parameters are in the Expert tab."); }
+        }
+    }
+}
+
+// ── Space ──
+component SpaceMap inherits Rectangle {
+    property <length> side: min(root.width, root.height);
+    property <length> ox: (root.width - self.side) / 2;
+    property <length> oy: (root.height - self.side) / 2;
+    Path {
+        x: root.ox;
+        y: root.oy;
+        width: root.side;
+        height: root.side;
+        viewbox-width: 200;
+        viewbox-height: 200;
+        stroke: Theme.border;
+        stroke-width: 1px;
+        commands: "M20 100 A80 80 0 1 0 180 100 A80 80 0 1 0 20 100 M47 100 A53 53 0 1 0 153 100 A53 53 0 1 0 47 100 M73 100 A27 27 0 1 0 127 100 A27 27 0 1 0 73 100 M100 15 V185 M15 100 H185";
+    }
+    Rectangle {
+        x: root.ox + root.side / 2 - 7px;
+        y: root.oy + root.side / 2 - 7px;
+        width: 14px;
+        height: 14px;
+        border-radius: 7px;
+        background: Theme.text;
+    }
+    for p in AppState.space-points: Rectangle {
+        x: root.ox + p.x * root.side - (p.strong ? 6px : 4px);
+        y: root.oy + p.y * root.side - (p.strong ? 6px : 4px);
+        width: p.strong ? 12px : 8px;
+        height: self.width;
+        border-radius: self.width / 2;
+        background: p.strong ? Theme.accent : Theme.text-secondary;
+        Text {
+            x: 14px;
+            y: -4px;
+            text: p.label;
+            color: Theme.text-secondary;
+            font-size: Theme.fs-small;
+        }
+    }
+}
+
+component SpaceTab inherits Rectangle {
+    in property <bool> stack;
+    GridLayout {
+        spacing: 20px;
+        Panel {
+            row: 0;
+            col: 0;
+            title: @tr("Acoustic scene");
+            subtitle: @tr("Distances and spatial effects");
+            ParamList { rows: AppState.space-rows; }
+            ValueRow {
+                label: @tr("Distance: near");
+                hint: @tr("Closest position of events: louder, brighter");
+                value: AppState.distance-near;
+                moved(v) => { AppState.distance-changed(v, AppState.distance-far); }
+            }
+            ValueRow {
+                label: @tr("Distance: far");
+                hint: @tr("Farthest position of events: quieter, darker");
+                value: AppState.distance-far;
+                moved(v) => { AppState.distance-changed(AppState.distance-near, v); }
+            }
+            Rectangle { vertical-stretch: 1; }
+            Hint { text: @tr("Near and far are independent, not one crossfader. Each event picks a random distance between them."); }
+        }
+        Panel {
+            row: root.stack ? 1 : 0;
+            col: root.stack ? 0 : 1;
+            title: @tr("Spatial model");
+            subtitle: @tr("A schematic of near and far sources — not real coordinates");
+            SpaceMap {
+                vertical-stretch: 1;
+                min-height: 220px;
+            }
+        }
+    }
+}
+
+// ── Events ──
+component EventsTab inherits Rectangle {
+    in property <bool> stack;
+    GridLayout {
+        spacing: 20px;
+        Panel {
+            row: 0;
+            col: 0;
+            horizontal-stretch: 3;
+            title: @tr("World dynamics");
+            subtitle: @tr("Variability, auto-change and generation");
+            ValueRow {
+                label: @tr("Variability");
+                hint: @tr("How much the world changes by itself: activity drift, swells, pitch and key changes");
+                value: AppState.variety;
+                moved(v) => { AppState.variety-changed(v); }
+            }
+            Toggle {
+                text: @tr("Auto-change (Journey)");
+                note: @tr("Every few minutes a new random world morphs in. Picking a world by hand turns it off.");
+                checked: AppState.auto-on;
+                toggled(on) => { AppState.auto-changed(on); }
+            }
+            ValueRow {
+                label: @tr("Every");
+                enabled: AppState.auto-on;
+                value: AppState.auto-min;
+                maximum: 30;
+                display-scale: 1;
+                suffix: @tr(" min");
+                moved(v) => { AppState.auto-min-changed(v); }
+            }
+            ValueRow {
+                label: @tr("Transition");
+                hint: @tr("Morph time when switching worlds (also used by auto-change)");
+                value: AppState.morph-sec;
+                maximum: 60;
+                display-scale: 1;
+                suffix: @tr(" s");
+                moved(v) => { AppState.morph-changed(v); }
+            }
+            Rectangle { height: 8px; }
+            HorizontalLayout {
+                alignment: start;
+                Btn {
+                    text: @tr("New random world");
+                    icon: "sparkle";
+                    kind: 0;
+                    tooltip: @tr("The generator builds a new world for the current mode and time of day and morphs into it");
+                    clicked => { AppState.generate(); }
+                }
+            }
+            Hint { text: @tr("The new world appears in Worlds → Generated (this session only). Saved worlds are never changed; save it from the Studio to keep it."); }
+            Rectangle { vertical-stretch: 1; }
+        }
+        Panel {
+            row: root.stack ? 1 : 0;
+            col: root.stack ? 0 : 1;
+            horizontal-stretch: 2;
+            min-width: 300px;
+            title: @tr("Recent events");
+            subtitle: @tr("Real data from the engine (polled 20 times a second)");
+            if AppState.events.length == 0: VerticalLayout {
+                spacing: 4px;
+                Text {
+                    text: @tr("No events yet");
+                    color: Theme.text;
+                    font-size: 18px;
+                }
+                Hint { text: @tr("Events (a wolf, thunder, a bird…) appear while the world plays and has event sources above zero."); }
+            }
+            for e in AppState.events: KeyValueRow {
+                key: e.name;
+                value: e.time;
+            }
+            Rectangle { vertical-stretch: 1; }
+            KeyValueRow {
+                key: @tr("Events this session");
+                value: AppState.events-total;
+            }
+            KeyValueRow {
+                key: @tr("Last event");
+                value: AppState.last-event;
+            }
+        }
+    }
+}
+
+// ── Expert ──
+component ExpertTab inherits Rectangle {
+    in property <bool> stack;
+    GridLayout {
+        spacing: 20px;
+        Panel {
+            row: 0;
+            col: 0;
+            horizontal-stretch: 3;
+            title: @tr("Low-level parameters");
+            subtitle: @tr("Original ranges and algorithms; values are normalised 0–100");
+            ParamList { rows: AppState.expert-rows; }
+            SectionLabel { text: @tr("MOTION"); height: 34px; vertical-alignment: bottom; }
+            ValueRow {
+                label: @tr("Animation depth");
+                hint: @tr("How far parameters breathe around their values");
+                value: AppState.animate-depth;
+                moved(v) => { AppState.animate-changed(v, AppState.animate-rate); }
+            }
+            ValueRow {
+                label: @tr("Animation rate");
+                hint: @tr("How fast parameters breathe");
+                value: AppState.animate-rate;
+                moved(v) => { AppState.animate-changed(AppState.animate-depth, v); }
+            }
+            Rectangle { vertical-stretch: 1; }
+        }
+        Panel {
+            row: root.stack ? 1 : 0;
+            col: root.stack ? 0 : 1;
+            horizontal-stretch: 2;
+            min-width: 300px;
+            title: @tr("Diagnostics");
+            subtitle: @tr("Live data of the audio engine");
+            for kv in AppState.diagnostics: KeyValueRow {
+                key: kv.key;
+                value: kv.value;
+                dim: kv.dim;
+            }
+            Rectangle { vertical-stretch: 1; }
+        }
+    }
+}
+
+export component StudioPage inherits Rectangle {
+    property <bool> narrow: root.width < 1150px;
+    background: Theme.bg;
+    VerticalLayout {
+        padding-left: root.narrow ? 24px : 36px;
+        padding-right: root.narrow ? 24px : 36px;
+        padding-top: 24px;
+        padding-bottom: 20px;
+        spacing: 16px;
+        HorizontalLayout {
+            spacing: 12px;
+            VerticalLayout {
+                spacing: 4px;
+                horizontal-stretch: 1;
+                Text {
+                    text: @tr("World studio");
+                    color: Theme.text;
+                    font-size: Theme.fs-page-title;
+                    font-weight: 600;
+                }
+                HorizontalLayout {
+                    spacing: 8px;
+                    alignment: start;
+                    if AppState.draft-dirty: VerticalLayout {
+                        alignment: center;
+                        Rectangle {
+                            width: 8px;
+                            height: 8px;
+                            border-radius: 4px;
+                            background: Theme.warning;
+                        }
+                    }
+                    Text {
+                        text: AppState.draft-base-name + " · " + (AppState.draft-dirty ? @tr("Draft — changed") : @tr("No changes")) + " · " + @tr("Live preview");
+                        color: Theme.text-secondary;
+                        font-size: Theme.fs-body;
+                        overflow: elide;
+                    }
+                }
+            }
+            VerticalLayout {
+                alignment: start;
+                horizontal-stretch: 0;
+                HorizontalLayout {
+                    spacing: 10px;
+                    Btn {
+                        text: @tr("Reset");
+                        icon: "reset";
+                        kind: 1;
+                        enabled: AppState.draft-dirty;
+                        tooltip: @tr("Discard all draft changes and return to the saved world");
+                        clicked => { AppState.studio-reset(); }
+                    }
+                    Btn {
+                        text: @tr("Save");
+                        icon: "check";
+                        kind: 0;
+                        tooltip: @tr("Save as a new world or overwrite your own world");
+                        clicked => { AppState.studio-save(); }
+                    }
+                }
+            }
+        }
+        TabBar {
+            items: [@tr("Atmosphere"), @tr("Nature"), @tr("Ambient"), @tr("Space"), @tr("Events"), @tr("Expert")];
+            index: AppState.studio-tab;
+            picked(i) => { AppState.studio-tab = i; }
+        }
+        sv := ScrollView {
+            vertical-stretch: 1;
+            viewport-width: self.visible-width;
+            viewport-height: max(self.visible-height, root.narrow ? 1100px : 0px);
+            property <length> h: max(self.visible-height, root.narrow ? 1100px : 0px);
+            if AppState.studio-tab == 0: AtmosphereTab { width: sv.visible-width; height: sv.h; stack: root.narrow; }
+            if AppState.studio-tab == 1: NatureTab { width: sv.visible-width; height: sv.h; stack: root.narrow; }
+            if AppState.studio-tab == 2: AmbientTab { width: sv.visible-width; height: sv.h; stack: root.narrow; }
+            if AppState.studio-tab == 3: SpaceTab { width: sv.visible-width; height: sv.h; stack: root.narrow; }
+            if AppState.studio-tab == 4: EventsTab { width: sv.visible-width; height: sv.h; stack: root.narrow; }
+            if AppState.studio-tab == 5: ExpertTab { width: sv.visible-width; height: sv.h; stack: root.narrow; }
+        }
+    }
+}

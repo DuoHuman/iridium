@@ -1,0 +1,13 @@
+{
+  "text": "A single songbird singing a short melodic phrase in a quiet forest, isolated, no background, one-shot",
+  "duration_seconds": 4.0,
+  "prompt_influence": 0.5,
+  "loop": false,
+  "model_id": "eleven_text_to_sound_v3",
+  "id": "birds_morning",
+  "variant": 1,
+  "category": "birds",
+  "kind": "event",
+  "output_format": "mp3_44100_128",
+  "generated_at": "2026-11-27T09:30:24+00:00"
+}

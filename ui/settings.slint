@@ -1,0 +1,483 @@
+// Settings page (inside the main window). spec://vibe#gui-redesign
+import { AboutSlint, LineEdit, ScrollView, TextEdit } from "std-widgets.slint";
+import { Theme } from "theme.slint";
+import { AppState } from "state.slint";
+import { Btn, Panel, ValueRow, Segmented, Toggle, Dropdown, KeyValueRow, SectionLabel } from "components.slint";
+
+component Field inherits HorizontalLayout {
+    in property <string> label;
+    spacing: 12px;
+    min-height: 40px;
+    Text {
+        text: root.label;
+        width: 170px;
+        color: Theme.text;
+        font-size: Theme.fs-body;
+        vertical-alignment: center;
+        overflow: elide;
+    }
+    @children
+}
+
+component Note inherits Text {
+    color: Theme.text-dim;
+    font-size: Theme.fs-small;
+    wrap: word-wrap;
+}
+
+// Readable paragraph for the About text.
+component Para inherits Text {
+    color: Theme.text-secondary;
+    font-size: Theme.fs-secondary;
+    wrap: word-wrap;
+}
+
+export component SettingsPage inherits Rectangle {
+    property <bool> one-col: root.width < 1100px;
+    property <int> scroll-end: AppState.settings-scroll-end;
+    changed scroll-end => { sv.viewport-y = min(0px, sv.visible-height - sv.viewport-height); }
+    property <int> scroll-top: AppState.settings-scroll-top;
+    changed scroll-top => { sv.viewport-y = 0px; }
+    background: Theme.bg;
+    sv := ScrollView {
+        width: root.width;
+        height: root.height;
+        viewport-width: self.visible-width;
+        VerticalLayout {
+            width: sv.visible-width;
+            padding-left: root.one-col ? 24px : 36px;
+            padding-right: root.one-col ? 24px : 36px;
+            padding-top: 24px;
+            padding-bottom: 32px;
+            spacing: 20px;
+            VerticalLayout {
+                spacing: 4px;
+                Text {
+                    text: @tr("Settings");
+                    color: Theme.text;
+                    font-size: Theme.fs-page-title;
+                    font-weight: 600;
+                }
+                Text {
+                    text: @tr("Playback, graphics and app behaviour");
+                    color: Theme.text-secondary;
+                    font-size: Theme.fs-body;
+                }
+            }
+            GridLayout {
+                spacing: 20px;
+                // ── playback ──
+                Panel {
+                    align: start;
+                    row: 0;
+                    col: 0;
+                    title: @tr("Playback");
+                    subtitle: @tr("Audio device and how worlds change");
+                    Field {
+                        label: @tr("Output device");
+                        Dropdown {
+                            items: AppState.devices;
+                            current: AppState.device-index;
+                            label: AppState.device-label;
+                            horizontal-stretch: 1;
+                            picked(i) => { AppState.device-picked(i); }
+                        }
+                    }
+                    Note { text: AppState.device-current; }
+                    ValueRow {
+                        label: @tr("Volume");
+                        value: AppState.master;
+                        suffix: "%";
+                        moved(v) => { AppState.master-changed(v); }
+                    }
+                    ValueRow {
+                        label: @tr("World transition");
+                        hint: @tr("Morph time when switching worlds");
+                        value: AppState.morph-sec;
+                        maximum: 60;
+                        display-scale: 1;
+                        suffix: @tr(" s");
+                        moved(v) => { AppState.morph-changed(v); }
+                    }
+                    Toggle {
+                        text: @tr("Ask about the ambient when picking a world");
+                        note: @tr("Off: the last answer is used (world + ambient or world only)");
+                        checked: AppState.ask-world-ambient;
+                        toggled(on) => { AppState.ask-world-ambient-changed(on); }
+                    }
+                    ValueRow {
+                        label: @tr("Auto-change every");
+                        value: AppState.auto-min;
+                        maximum: 30;
+                        display-scale: 1;
+                        suffix: @tr(" min");
+                        moved(v) => { AppState.auto-min-changed(v); }
+                    }
+                }
+                // ── visuals ──
+                Panel {
+                    align: start;
+                    row: root.one-col ? 1 : 0;
+                    col: root.one-col ? 0 : 1;
+                    title: @tr("Visuals");
+                    subtitle: @tr("Look and load of the living scene");
+                    Field {
+                        label: @tr("Scene");
+                        Segmented {
+                            items: AppState.style-names;
+                            index: AppState.style-index;
+                            horizontal-stretch: 1;
+                            picked(i) => { AppState.style-selected(i); }
+                        }
+                    }
+                    Note { text: @tr("Living scene: world artwork with weather particles; worlds without artwork use the abstract visualizer."); }
+                    Field {
+                        label: @tr("Frame rate");
+                        Segmented {
+                            items: [@tr("30 fps"), @tr("15 fps"), @tr("Eco 8 fps")];
+                            index: AppState.fps-index;
+                            horizontal-stretch: 1;
+                            picked(i) => { AppState.fps-selected(i); }
+                        }
+                    }
+                    Toggle {
+                        text: @tr("Reduced motion");
+                        note: @tr("No camera drift, particles or thunder glow");
+                        checked: AppState.reduced-motion;
+                        toggled(on) => { AppState.reduced-motion-changed(on); }
+                    }
+                }
+                // ── window & language ──
+                Panel {
+                    align: start;
+                    row: root.one-col ? 2 : 1;
+                    col: 0;
+                    title: @tr("Window and language");
+                    subtitle: @tr("Compact player and system tray");
+                    Field {
+                        label: @tr("Language");
+                        Segmented {
+                            items: ["English", "Русский"];
+                            index: AppState.lang-index;
+                            horizontal-stretch: 1;
+                            picked(i) => { AppState.lang-selected(i); }
+                        }
+                    }
+                    Toggle {
+                        text: @tr("Close to tray");
+                        note: @tr("Closing the window keeps the sound playing; quit from the tray menu");
+                        checked: AppState.close-to-tray;
+                        toggled(on) => { AppState.close-to-tray-changed(on); }
+                    }
+                    Toggle {
+                        text: @tr("Compact player on top");
+                        checked: AppState.mini-on-top;
+                        toggled(on) => { AppState.mini-on-top-changed(on); }
+                    }
+                    Toggle {
+                        text: @tr("Restore session");
+                        note: @tr("Start with the last world and its edits");
+                        checked: AppState.restore-session;
+                        toggled(on) => { AppState.restore-session-changed(on); }
+                    }
+                }
+                // ── time of day ──
+                Panel {
+                    align: start;
+                    row: root.one-col ? 3 : 1;
+                    col: root.one-col ? 0 : 1;
+                    title: @tr("Time of day");
+                    subtitle: @tr("Follow sunrise and sunset at your location");
+                    Toggle {
+                        text: @tr("Time of day from the clock");
+                        checked: AppState.tod-auto;
+                        toggled(on) => { AppState.tod-auto-changed(on); }
+                    }
+                    Field {
+                        label: @tr("Latitude");
+                        LineEdit {
+                            text <=> AppState.lat;
+                            horizontal-stretch: 1;
+                            edited => { AppState.location-changed(AppState.lat, AppState.lon, AppState.sun-shift); }
+                        }
+                    }
+                    Field {
+                        label: @tr("Longitude");
+                        LineEdit {
+                            text <=> AppState.lon;
+                            horizontal-stretch: 1;
+                            edited => { AppState.location-changed(AppState.lat, AppState.lon, AppState.sun-shift); }
+                        }
+                    }
+                    Field {
+                        label: @tr("Shift, min");
+                        LineEdit {
+                            text <=> AppState.sun-shift;
+                            horizontal-stretch: 1;
+                            edited => { AppState.location-changed(AppState.lat, AppState.lon, AppState.sun-shift); }
+                        }
+                    }
+                    Note { text: AppState.sun-info; }
+                }
+                // ── schedule ──
+                Panel {
+                    align: start;
+                    row: root.one-col ? 4 : 2;
+                    col: 0;
+                    title: @tr("Schedule and sleep");
+                    subtitle: @tr("Daily start / stop with a fade, sleep timer");
+                    HorizontalLayout {
+                        spacing: 12px;
+                        Toggle {
+                            text: @tr("Start at");
+                            checked: AppState.start-on;
+                            width: 190px;
+                            toggled(on) => { AppState.start-on = on; AppState.schedule-changed(); }
+                        }
+                        LineEdit {
+                            text <=> AppState.start-time;
+                            placeholder-text: "08:00";
+                            horizontal-stretch: 1;
+                            edited => { AppState.schedule-changed(); }
+                        }
+                    }
+                    HorizontalLayout {
+                        spacing: 12px;
+                        Toggle {
+                            text: @tr("Stop at");
+                            checked: AppState.stop-on;
+                            width: 190px;
+                            toggled(on) => { AppState.stop-on = on; AppState.schedule-changed(); }
+                        }
+                        LineEdit {
+                            text <=> AppState.stop-time;
+                            placeholder-text: "01:00";
+                            horizontal-stretch: 1;
+                            edited => { AppState.schedule-changed(); }
+                        }
+                    }
+                    Field {
+                        label: @tr("After stop");
+                        Segmented {
+                            items: AppState.stop-action-names;
+                            index: AppState.stop-action-index;
+                            horizontal-stretch: 1;
+                            picked(i) => { AppState.stop-action-index = i; AppState.schedule-changed(); }
+                        }
+                    }
+                    Field {
+                        label: @tr("Sleep timer");
+                        Segmented {
+                            items: AppState.sleep-names;
+                            index: AppState.sleep-index;
+                            horizontal-stretch: 1;
+                            picked(i) => { AppState.sleep-picked(i); }
+                        }
+                    }
+                }
+                // ── autostart + controls ──
+                Panel {
+                    align: start;
+                    row: root.one-col ? 5 : 2;
+                    col: root.one-col ? 0 : 1;
+                    title: @tr("Start-up and keys");
+                    subtitle: @tr("Windows autostart and keyboard shortcuts");
+                    Toggle {
+                        text: @tr("Start with Windows");
+                        note: @tr("Starts hidden in the tray");
+                        checked: AppState.autostart;
+                        toggled(on) => { AppState.autostart-changed(on, AppState.autostart-play); }
+                    }
+                    Toggle {
+                        text: @tr("Play right after autostart");
+                        enabled: AppState.autostart;
+                        checked: AppState.autostart-play;
+                        toggled(on) => { AppState.autostart-changed(AppState.autostart, on); }
+                    }
+                    for kv in AppState.hotkeys: KeyValueRow {
+                        key: kv.key;
+                        value: kv.value;
+                    }
+                }
+                // ── my sounds ──
+                Panel {
+                    align: start;
+                    row: root.one-col ? 6 : 3;
+                    col: 0;
+                    colspan: root.one-col ? 1 : 2;
+                    title: @tr("My sounds");
+                    subtitle: @tr("Folders with your own sounds: every sub-folder becomes a sound source; known packs (AuExtra) merge into iridium sounds");
+                    TextEdit {
+                        text <=> AppState.user-dirs;
+                        height: 84px;
+                        wrap: no-wrap;
+                        font-size: Theme.fs-secondary;
+                    }
+                    HorizontalLayout {
+                        spacing: 10px;
+                        alignment: start;
+                        Btn {
+                            text: @tr("Rescan");
+                            kind: 0;
+                            clicked => { AppState.user-dirs-apply(AppState.user-dirs); }
+                        }
+                        Btn {
+                            text: @tr("Open folder");
+                            kind: 1;
+                            clicked => { AppState.open-user-folder(); }
+                        }
+                    }
+                    Note { text: AppState.user-info; }
+                }
+                // ── resource packs: installed + updates (spec://vibe#resource-updates) ──
+                Panel {
+                    align: start;
+                    row: root.one-col ? 7 : 4;
+                    col: 0;
+                    colspan: root.one-col ? 1 : 2;
+                    title: @tr("Resources");
+                    subtitle: @tr("Encrypted sound packs shipped with iridium and their updates");
+                    for kv in AppState.res-packs: KeyValueRow {
+                        key: kv.key;
+                        value: kv.value;
+                        dim: kv.dim;
+                    }
+                    Field {
+                        label: @tr("Update source");
+                        LineEdit {
+                            text <=> AppState.res-url;
+                            placeholder-text: @tr("https://… address of the resource manifest (JSON)");
+                            horizontal-stretch: 1;
+                            edited => { AppState.res-url-changed(AppState.res-url); }
+                        }
+                    }
+                    Note { text: @tr("Nothing about you is sent: only the manifest and the packs are downloaded. Packs are verified (checksum and header) before they are used."); }
+                    HorizontalLayout {
+                        spacing: 10px;
+                        alignment: start;
+                        Btn {
+                            text: @tr("Check for updates");
+                            kind: 1;
+                            enabled: !AppState.res-busy;
+                            clicked => { AppState.res-check(); }
+                        }
+                        Btn {
+                            text: @tr("Download / update");
+                            kind: 0;
+                            enabled: AppState.res-can-download;
+                            clicked => { AppState.res-download(); }
+                        }
+                    }
+                    if AppState.res-progress >= 0: Rectangle {
+                        height: 6px;
+                        border-radius: 3px;
+                        background: Theme.track;
+                        accessible-role: progress-indicator;
+                        accessible-value: round(AppState.res-progress * 100) + "%";
+                        Rectangle {
+                            x: 0;
+                            width: parent.width * AppState.res-progress;
+                            height: parent.height;
+                            border-radius: 3px;
+                            background: Theme.accent;
+                        }
+                    }
+                    Note { text: AppState.res-status; }
+                    Toggle {
+                        text: @tr("Check for updates on start");
+                        note: @tr("Only checks; downloading always needs your click");
+                        checked: AppState.res-auto-check;
+                        toggled(on) => { AppState.res-auto-check-changed(on); }
+                    }
+                    Toggle {
+                        text: @tr("Cache decoded sounds");
+                        note: @tr("Faster start with large sound folders; uses disk space in the data folder, bound to this computer");
+                        checked: AppState.user-cache;
+                        toggled(on) => { AppState.user-cache-changed(on); }
+                    }
+                }
+                // ── about (spec://vibe#about) ──
+                Panel {
+                    align: start;
+                    row: root.one-col ? 8 : 5;
+                    col: 0;
+                    colspan: root.one-col ? 1 : 2;
+                    title: @tr("About");
+                    subtitle: @tr("Version, components and licences");
+                    KeyValueRow {
+                        key: "iridium";
+                        value: AppState.about-version;
+                    }
+                    KeyValueRow {
+                        key: @tr("Made by");
+                        value: "DuoHuman © 2026 · https://duohuman.ai";
+                    }
+                    HorizontalLayout {
+                        alignment: start;
+                        spacing: 10px;
+                        Btn {
+                            text: @tr("Show the tour");
+                            kind: 1;
+                            tooltip: @tr("Walk through what iridium can do");
+                            clicked => { AppState.onboarding-show(); }
+                        }
+                        Btn {
+                            text: "duohuman.ai";
+                            kind: 1;
+                            tooltip: @tr("Open the DuoHuman website in the browser");
+                            clicked => { AppState.open-website(); }
+                        }
+                    }
+                    Note { text: AppState.about-engine; }
+                    SectionLabel { text: @tr("WHAT IT IS"); }
+                    Para { text: @tr("iridium is a generative ambient player: it builds endless, never-repeating soundscapes from a live synthesizer and real nature recordings. It is made for focus, work, reading, rest and sleep — a calm background that does not loop and does not demand attention."); }
+                    Para { text: @tr("A world combines nature sounds (rain, forest, birds, sea, fire, city…) placed near and far in space with an ambient synth layer whose mood follows the time of day."); }
+                    SectionLabel { text: @tr("HOW TO USE"); }
+                    Para { text: @tr("1. Open Worlds and click a world card to listen; ▶ on a card starts it right away."); }
+                    Para { text: @tr("2. Below the worlds, pick an ambient: it plays on its own («Ambient only»); click a world again to bring the nature sounds back over it."); }
+                    Para { text: @tr("3. Immersion shows the living scene of the world; F11 opens full screen, the picture button switches the animation off."); }
+                    Para { text: @tr("4. Studio tunes everything: moods, sound sources and their distance, events, time of day; save the result as your own world."); }
+                    Para { text: @tr("5. The dock keeps play/pause, sound mode, variability and volume at hand; closing the window keeps the sound in the system tray."); }
+                    SectionLabel { text: @tr("FEATURES"); }
+                    Para { text: @tr("• Generative synthesis and real recordings mixed live: no loops, every hour sounds different."); }
+                    Para { text: @tr("• 23 nature worlds and 12 ambient presets that combine freely; favourites, recents, search and collections."); }
+                    Para { text: @tr("• Time of day follows the system clock and the sun at your location."); }
+                    Para { text: @tr("• Studio with a mood radar, per-source mixer, spatial distances, events and expert parameters."); }
+                    Para { text: @tr("• Living scenes with weather particles, a still-image mode, full screen and a compact always-on-top player."); }
+                    Para { text: @tr("• Daily start and stop with a fade, sleep timer, autostart with Windows, your own sound folders."); }
+                    Para { text: @tr("• Encrypted resource packs with verified downloadable updates."); }
+                    SectionLabel { text: @tr("CREDITS AND LICENCES"); }
+                    Note { text: @tr("Inter typeface — SIL Open Font License 1.1 (ui/fonts/Inter-OFL.txt)."); }
+                    Note { text: @tr("User interface built with Slint under the Slint Royalty-free License 2.0."); }
+                    Note { text: @tr("Nature sound primitives generated with ElevenLabs Sound Effects."); }
+                    Note { text: @tr("AuExtra nature recordings come from Aura (umopit.ru)."); }
+                    Note { text: @tr("World cover images are generated concept art."); }
+                    HorizontalLayout {
+                        alignment: start;
+                        // the widget's caption uses the default text colour; a deep card keeps it legible
+                        Rectangle {
+                            background: Theme.bg;
+                            border-radius: Theme.r-panel;
+                            HorizontalLayout {
+                                padding: 10px;
+                                AboutSlint {
+                                    preferred-width: 220px;
+                                    preferred-height: 110px;
+                                }
+                            }
+                        }
+                    }
+                    HorizontalLayout {
+                        spacing: 10px;
+                        alignment: start;
+                        Btn {
+                            text: @tr("Open data folder");
+                            kind: 1;
+                            clicked => { AppState.open-data-folder(); }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

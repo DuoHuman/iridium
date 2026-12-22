@@ -1,0 +1,13 @@
+{
+  "text": "A single car passing by at a distance on a wet street, smooth tyre hiss rising and fading, no horn, no siren, no voices, one-shot",
+  "duration_seconds": 6.0,
+  "prompt_influence": 0.5,
+  "loop": false,
+  "model_id": "eleven_text_to_sound_v3",
+  "id": "car_pass",
+  "variant": 2,
+  "category": "city",
+  "kind": "event",
+  "output_format": "mp3_44100_128",
+  "generated_at": "2026-11-28T08:25:49+00:00"
+}

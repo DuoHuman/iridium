@@ -1,0 +1,13 @@
+{
+  "text": "One large ocean wave crashing on the shore and washing out with foam, single wave, no gulls, no music, one-shot",
+  "duration_seconds": 7.0,
+  "prompt_influence": 0.5,
+  "loop": false,
+  "model_id": "eleven_text_to_sound_v3",
+  "id": "wave_crash",
+  "variant": 1,
+  "category": "sea",
+  "kind": "event",
+  "output_format": "mp3_44100_128",
+  "generated_at": "2026-11-28T08:25:10+00:00"
+}

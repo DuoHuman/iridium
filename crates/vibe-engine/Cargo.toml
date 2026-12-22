@@ -1,0 +1,23 @@
+[package]
+name = "vibe-engine"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "DH Vibe generative ambient engine (spec://vibe)"
+
+[dependencies]
+fundsp = "0.23"
+cpal = "0.15"
+symphonia = { version = "0.5", features = ["mp3", "wav", "ogg", "vorbis", "flac"] }
+rtrb = "0.3"
+rand = { version = "0.8", features = ["small_rng"] }
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+thiserror = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+# resource packs (spec://vibe#resource-packs)
+chacha20poly1305 = "0.10"
+sha2 = "0.10"
+serde_json = "1"
+

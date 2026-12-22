@@ -1,0 +1,539 @@
+// Worlds: visual library of built-in, user and generated worlds. spec://vibe#gui-redesign
+import { LineEdit, ScrollView } from "std-widgets.slint";
+import { Theme } from "theme.slint";
+import { AppState, WorldItem } from "state.slint";
+import { Icon, IconBtn, Btn, Chip, SectionLabel, Segmented } from "components.slint";
+
+component MenuItem inherits Rectangle {
+    in property <string> text;
+    in property <string> icon;
+    in property <bool> danger;
+    callback clicked();
+    height: 36px;
+    border-radius: 6px;
+    background: ta.has-hover ? Theme.hover : transparent;
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-action-default => { root.clicked(); }
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+    HorizontalLayout {
+        padding-left: 10px;
+        spacing: 10px;
+        VerticalLayout {
+            alignment: center;
+            Icon { name: root.icon; width: 17px; height: 17px; color: root.danger ? Theme.error : Theme.text-secondary; }
+        }
+        Text {
+            text: root.text;
+            color: root.danger ? Theme.error : Theme.text;
+            font-size: Theme.fs-secondary;
+            vertical-alignment: center;
+        }
+    }
+}
+
+export component WorldCard inherits Rectangle {
+    in property <WorldItem> item;
+    property <length> body: 78px;
+    border-radius: Theme.r-panel;
+    clip: true;
+    background: ta.has-hover ? Theme.raised : Theme.surface;
+    border-width: root.item.selected ? 2px : 1px;
+    border-color: root.item.selected ? Theme.accent : (fs.has-focus ? Theme.focus : Theme.border);
+    accessible-role: list-item;
+    accessible-label: root.item.name + ", " + root.item.tags;
+    accessible-checked: root.item.selected;
+    accessible-action-default => { AppState.world-clicked(root.item.id); }
+    animate background { duration: 120ms; }
+    fs := FocusScope {
+        key-pressed(e) => {
+            if (e.text == Key.Return) { AppState.world-clicked(root.item.id); return accept; }
+            if (e.text == " ") { AppState.world-play(root.item.id); return accept; }
+            return reject;
+        }
+    }
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => {
+            fs.focus();
+            AppState.world-clicked(root.item.id);
+        }
+        double-clicked => { AppState.world-studio(root.item.id); }
+    }
+    Image {
+        source: root.item.cover;
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height - root.body;
+        image-fit: cover;
+        image-rendering: smooth;
+    }
+    if root.item.playing: Rectangle {
+        x: 12px;
+        y: 12px;
+        height: 26px;
+        width: pt.preferred-width + 30px;
+        border-radius: 13px;
+        background: #101A18CC;
+        Rectangle {
+            x: 10px;
+            y: (parent.height - 7px) / 2;
+            width: 7px;
+            height: 7px;
+            border-radius: 3.5px;
+            background: Theme.accent;
+        }
+        pt := Text {
+            x: 22px;
+            text: @tr("Playing");
+            color: Theme.text;
+            font-size: Theme.fs-small;
+            vertical-alignment: center;
+        }
+    }
+    // favourite + menu: separate hit targets, never start playback
+    Rectangle {
+        x: root.width - 84px;
+        y: 8px;
+        width: 76px;
+        height: 36px;
+        border-radius: 18px;
+        background: #101A18B3;
+        HorizontalLayout {
+            padding-left: 2px;
+            padding-right: 2px;
+            IconBtn {
+                icon: root.item.favorite ? "heart-on" : "heart";
+                size: 36px;
+                icon-size: 19px;
+                round: true;
+                ink: root.item.favorite ? Theme.accent : Theme.text;
+                tooltip: root.item.favorite ? @tr("Remove from favourites") : @tr("Add to favourites");
+                clicked => { AppState.world-favorite(root.item.id); }
+            }
+            IconBtn {
+                icon: "more";
+                size: 36px;
+                icon-size: 18px;
+                round: true;
+                tooltip: @tr("More actions");
+                clicked => { menu.show(); }
+            }
+        }
+    }
+    HorizontalLayout {
+        y: root.height - root.body;
+        height: root.body;
+        padding-left: 16px;
+        padding-right: 14px;
+        spacing: 10px;
+        VerticalLayout {
+            alignment: center;
+            spacing: 3px;
+            horizontal-stretch: 1;
+            Text {
+                text: root.item.name;
+                color: Theme.text;
+                font-size: 18px;
+                font-weight: 600;
+                overflow: elide;
+            }
+            Text {
+                text: root.item.tags;
+                color: Theme.text-secondary;
+                font-size: Theme.fs-secondary;
+                overflow: elide;
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            pb := Rectangle {
+                width: 42px;
+                height: 42px;
+                border-radius: 21px;
+                background: pta.pressed ? Theme.accent-pressed : pta.has-hover ? Theme.accent-hover : Theme.accent;
+                accessible-role: button;
+                accessible-label: root.item.playing ? @tr("Pause") : @tr("Play");
+                accessible-action-default => { AppState.world-play(root.item.id); }
+                pta := TouchArea {
+                    mouse-cursor: pointer;
+                    clicked => { AppState.world-play(root.item.id); }
+                }
+                Icon {
+                    name: root.item.playing ? "pause" : "play";
+                    color: Theme.on-accent;
+                    width: 20px;
+                    height: 20px;
+                    x: (parent.width - self.width) / 2 + (root.item.playing ? 0px : 1px);
+                    y: (parent.height - self.height) / 2;
+                }
+            }
+        }
+    }
+    menu := PopupWindow {
+        x: root.width - 220px;
+        y: 48px;
+        width: 210px;
+        height: root.item.user ? 168px : 92px;
+        close-policy: close-on-click-outside;
+        Rectangle {
+            background: Theme.raised;
+            border-color: Theme.border;
+            border-width: 1px;
+            border-radius: Theme.r-control;
+            drop-shadow-blur: 16px;
+            drop-shadow-color: #00000080;
+            VerticalLayout {
+                padding: 6px;
+                spacing: 2px;
+                MenuItem {
+                    text: @tr("Tune in Studio");
+                    icon: "studio";
+                    clicked => { menu.close(); AppState.world-studio(root.item.id); }
+                }
+                MenuItem {
+                    text: @tr("Duplicate");
+                    icon: "copy";
+                    clicked => { menu.close(); AppState.world-duplicate(root.item.id); }
+                }
+                if root.item.user: MenuItem {
+                    text: @tr("Rename");
+                    icon: "edit";
+                    clicked => { menu.close(); AppState.world-rename(root.item.id); }
+                }
+                if root.item.user: MenuItem {
+                    text: @tr("Delete");
+                    icon: "trash";
+                    danger: true;
+                    clicked => { menu.close(); AppState.world-delete(root.item.id); }
+                }
+            }
+        }
+    }
+}
+
+// Ambient preset card (spec://vibe#ambients): a click lays it over the current world.
+component AmbientCard inherits Rectangle {
+    in property <WorldItem> item;
+    property <length> body: 64px;
+    border-radius: Theme.r-panel;
+    clip: true;
+    background: ata.has-hover ? Theme.raised : Theme.surface;
+    border-width: root.item.selected ? 2px : 1px;
+    border-color: root.item.selected ? Theme.accent : (afs.has-focus ? Theme.focus : Theme.border);
+    accessible-role: list-item;
+    accessible-label: root.item.name + ", " + root.item.tags;
+    accessible-checked: root.item.selected;
+    accessible-action-default => { AppState.ambient-clicked(root.item.id); }
+    animate background { duration: 120ms; }
+    afs := FocusScope {
+        key-pressed(e) => {
+            if (e.text == Key.Return || e.text == " ") { AppState.ambient-clicked(root.item.id); return accept; }
+            return reject;
+        }
+    }
+    ata := TouchArea {
+        mouse-cursor: pointer;
+        clicked => {
+            afs.focus();
+            AppState.ambient-clicked(root.item.id);
+        }
+    }
+    Image {
+        source: root.item.cover;
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height - root.body;
+        image-fit: cover;
+        image-rendering: smooth;
+    }
+    if root.item.selected: Rectangle {
+        x: 12px;
+        y: 12px;
+        height: 26px;
+        width: at.preferred-width + 30px;
+        border-radius: 13px;
+        background: #101A18CC;
+        Rectangle {
+            x: 10px;
+            y: (parent.height - 7px) / 2;
+            width: 7px;
+            height: 7px;
+            border-radius: 3.5px;
+            background: Theme.accent;
+        }
+        at := Text {
+            x: 22px;
+            text: root.item.playing ? @tr("Playing") : @tr("Selected");
+            color: Theme.text;
+            font-size: Theme.fs-small;
+            vertical-alignment: center;
+        }
+    }
+    VerticalLayout {
+        y: root.height - root.body;
+        height: root.body;
+        padding-left: 16px;
+        padding-right: 14px;
+        alignment: center;
+        spacing: 3px;
+        Text {
+            text: root.item.name;
+            color: Theme.text;
+            font-size: 16px;
+            font-weight: 600;
+            overflow: elide;
+        }
+        Text {
+            text: root.item.tags;
+            color: Theme.text-secondary;
+            font-size: Theme.fs-small;
+            overflow: elide;
+        }
+    }
+}
+
+component SideItem inherits Rectangle {
+    in property <string> text;
+    in property <string> icon;
+    in property <bool> selected;
+    callback clicked();
+    height: 40px;
+    border-radius: Theme.r-control;
+    background: root.selected ? Theme.selected : ta.has-hover ? Theme.hover : transparent;
+    accessible-role: tab;
+    accessible-label: root.text;
+    accessible-checked: root.selected;
+    accessible-action-default => { root.clicked(); }
+    fs := FocusScope {
+        key-pressed(e) => {
+            if (e.text == Key.Return || e.text == " ") { root.clicked(); return accept; }
+            return reject;
+        }
+    }
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+    HorizontalLayout {
+        padding-left: 12px;
+        spacing: 10px;
+        if root.icon != "": VerticalLayout {
+            alignment: center;
+            Icon { name: root.icon; width: 18px; height: 18px; color: root.selected ? Theme.accent : Theme.text-secondary; }
+        }
+        Text {
+            text: root.text;
+            color: root.selected ? Theme.text : Theme.text-secondary;
+            font-size: Theme.fs-body;
+            font-weight: root.selected ? 600 : 400;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+    }
+    Rectangle {
+        border-radius: Theme.r-control;
+        border-width: fs.has-focus ? 2px : 0px;
+        border-color: Theme.focus;
+    }
+}
+
+export component WorldsPage inherits Rectangle {
+    property <bool> narrow: root.width < 1100px;
+    // ambient presets live under the worlds of the main section, unfiltered by tags
+    property <bool> amb-shown: AppState.section == 0 && AppState.tag == -1 && AppState.ambients.length > 0;
+    background: Theme.bg;
+    HorizontalLayout {
+        if !root.narrow: Rectangle {
+            width: 236px;
+            background: Theme.chrome;
+            Rectangle {
+                x: parent.width - 1px;
+                width: 1px;
+                background: Theme.border;
+            }
+            VerticalLayout {
+                padding: 16px;
+                padding-top: 28px;
+                spacing: 4px;
+                alignment: start;
+                SectionLabel { text: @tr("LIBRARY"); height: 26px; }
+                for name[i] in AppState.section-names: SideItem {
+                    text: name;
+                    icon: i == 1 ? "heart" : i == 4 ? "sparkle" : "dot";
+                    selected: AppState.section == i;
+                    clicked => { AppState.section-picked(i); }
+                }
+                Rectangle { height: 18px; }
+                SectionLabel { text: @tr("COLLECTIONS"); height: 26px; }
+                for name[i] in AppState.tag-names: SideItem {
+                    text: name;
+                    selected: AppState.tag == i;
+                    clicked => { AppState.tag-picked(AppState.tag == i ? -1 : i); }
+                }
+            }
+        }
+        VerticalLayout {
+            padding-left: root.narrow ? 24px : 36px;
+            padding-right: root.narrow ? 24px : 36px;
+            padding-top: 28px;
+            spacing: 14px;
+            HorizontalLayout {
+                spacing: 16px;
+                VerticalLayout {
+                    spacing: 4px;
+                    horizontal-stretch: 1;
+                    Text {
+                        text: @tr("Sound worlds");
+                        color: Theme.text;
+                        font-size: Theme.fs-page-title;
+                        font-weight: 600;
+                    }
+                    Text {
+                        text: @tr("Pick an environment or create your own");
+                        color: Theme.text-secondary;
+                        font-size: Theme.fs-body;
+                    }
+                }
+                VerticalLayout {
+                    alignment: start;
+                    horizontal-stretch: 0;
+                    Btn {
+                        text: @tr("Create world");
+                        icon: "plus";
+                        kind: 0;
+                        height: 44px;
+                        tooltip: @tr("New draft in the Studio from the current world; saved worlds are not changed");
+                        clicked => { AppState.create-world(); }
+                    }
+                }
+            }
+            if root.narrow: Segmented {
+                items: AppState.section-names;
+                index: AppState.section;
+                picked(i) => { AppState.section-picked(i); }
+            }
+            HorizontalLayout {
+                spacing: 8px;
+                Chip {
+                    text: @tr("All");
+                    selected: AppState.tag < 0;
+                    clicked => { AppState.tag-picked(-1); }
+                }
+                for name[i] in AppState.tag-names: Chip {
+                    text: name;
+                    selected: AppState.tag == i;
+                    clicked => { AppState.tag-picked(AppState.tag == i ? -1 : i); }
+                }
+                Rectangle { horizontal-stretch: 1; }
+                Rectangle {
+                    width: min(300px, max(180px, root.width * 0.2));
+                    height: 36px;
+                    HorizontalLayout {
+                        spacing: 6px;
+                        VerticalLayout {
+                            alignment: center;
+                            Icon { name: "search"; width: 18px; height: 18px; color: Theme.text-secondary; }
+                        }
+                        LineEdit {
+                            text <=> AppState.query;
+                            placeholder-text: @tr("Search worlds, sounds…");
+                            font-size: Theme.fs-secondary;
+                            edited(t) => { AppState.query-changed(t); }
+                        }
+                    }
+                }
+            }
+            Text {
+                text: AppState.worlds-count;
+                color: Theme.text-dim;
+                font-size: Theme.fs-small;
+            }
+            if AppState.worlds.length > 0 || root.amb-shown: sv := ScrollView {
+                vertical-stretch: 1;
+                property <length> gap: 20px;
+                property <int> cols: clamp(floor((self.visible-width + self.gap) / (290px + self.gap)), 1, 4);
+                property <length> cw: (self.visible-width - (self.cols - 1) * self.gap) / self.cols;
+                property <length> ch: self.cw * 0.52 + 78px;
+                property <length> worlds-h: ceil(AppState.worlds.length / self.cols) * (self.ch + self.gap);
+                // ambient presets: a narrower grid under a divider
+                property <int> acols: clamp(floor((self.visible-width + self.gap) / (220px + self.gap)), 1, 5);
+                property <length> acw: (self.visible-width - (self.acols - 1) * self.gap) / self.acols;
+                property <length> ach: self.acw * 0.42 + 64px;
+                property <length> amb-head: 92px;
+                property <int> scroll-end: AppState.worlds-scroll-end;
+                changed scroll-end => { self.viewport-y = min(0px, self.visible-height - self.viewport-height); }
+                property <length> amb-y: self.worlds-h + (AppState.worlds.length > 0 ? 8px : 0px);
+                viewport-width: self.visible-width;
+                viewport-height: self.worlds-h + (root.amb-shown ? 8px + self.amb-head + ceil(AppState.ambients.length / self.acols) * (self.ach + self.gap) : 0px);
+                for w[i] in AppState.worlds: WorldCard {
+                    item: w;
+                    x: mod(i, sv.cols) * (sv.cw + sv.gap);
+                    y: floor(i / sv.cols) * (sv.ch + sv.gap);
+                    width: sv.cw;
+                    height: sv.ch;
+                }
+                if root.amb-shown: Rectangle {
+                    x: 0;
+                    y: sv.amb-y;
+                    width: sv.visible-width;
+                    height: sv.amb-head;
+                    Rectangle {
+                        y: 0;
+                        height: 1px;
+                        background: Theme.border;
+                    }
+                    VerticalLayout {
+                        y: 22px;
+                        height: sv.amb-head - 22px;
+                        alignment: start;
+                        spacing: 4px;
+                        Text {
+                            text: @tr("Ambient");
+                            color: Theme.text;
+                            font-size: 22px;
+                            font-weight: 600;
+                        }
+                        Text {
+                            text: @tr("The synth layer, chosen separately: it plays over any world and keeps its nature sounds");
+                            color: Theme.text-secondary;
+                            font-size: Theme.fs-secondary;
+                            overflow: elide;
+                        }
+                    }
+                }
+                for a[i] in AppState.ambients: AmbientCard {
+                    visible: root.amb-shown;
+                    item: a;
+                    x: mod(i, sv.acols) * (sv.acw + sv.gap);
+                    y: sv.amb-y + sv.amb-head + floor(i / sv.acols) * (sv.ach + sv.gap);
+                    width: sv.acw;
+                    height: sv.ach;
+                }
+            }
+            if AppState.worlds.length == 0 && !root.amb-shown: VerticalLayout {
+                vertical-stretch: 1;
+                alignment: start;
+                padding-top: 80px;
+                spacing: 8px;
+                Text {
+                    text: AppState.query != "" ? @tr("Nothing found") : AppState.section == 1 ? @tr("No favourites yet") : AppState.section == 2 ? @tr("No worlds of your own yet") : AppState.section == 3 ? @tr("Nothing played yet") : AppState.section == 4 ? @tr("No generated worlds in this session") : @tr("Nothing found");
+                    color: Theme.text;
+                    font-size: 20px;
+                    horizontal-alignment: center;
+                }
+                Text {
+                    text: AppState.query != "" ? @tr("Try another word or clear the filters") : AppState.section == 1 ? @tr("Mark worlds with the heart to keep them here") : AppState.section == 2 ? @tr("Tune a world in the Studio and save a copy") : AppState.section == 4 ? @tr("Studio → Events → New random world") : @tr("Try another word or clear the filters");
+                    color: Theme.text-secondary;
+                    font-size: Theme.fs-body;
+                    horizontal-alignment: center;
+                }
+            }
+        }
+    }
+}

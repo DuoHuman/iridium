@@ -1,0 +1,9 @@
+/target/
+/dist/
+.env
+*.pdb
+**/*.rs.bk
+__pycache__/
+
+# Encrypted sound packs are attached to releases, not stored in git
+*.irdpak

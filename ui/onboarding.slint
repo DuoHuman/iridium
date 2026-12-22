@@ -1,0 +1,238 @@
+// First-run onboarding: a full-window, cinematic tour of what iridium does.
+// spec://vibe#onboarding
+// Slides cross-fade over world artwork (slow Ken Burns drift); the text card
+// slides in; segmented progress at the bottom. Keys: ← → Enter Esc.
+
+import { Theme } from "theme.slint";
+import { AppState } from "state.slint";
+import { Btn, Icon } from "components.slint";
+
+struct Slide {
+    kicker: string,
+    title: string,
+    body: string,
+    points: [string],
+}
+
+export component Onboarding inherits Rectangle {
+    property <int> step: AppState.onboarding-step;
+    property <[Slide]> slides: [
+        {
+            kicker: @tr("WELCOME"),
+            title: @tr("Living worlds of sound"),
+            body: @tr("iridium builds endless, never-repeating soundscapes from a live synthesizer and real nature recordings — a calm background for focus, work, rest and sleep."),
+            points: [@tr("No loops"), @tr("Every hour sounds different"), @tr("Works quietly in the tray")],
+        },
+        {
+            kicker: @tr("WORLDS"),
+            title: @tr("Pick a place to be"),
+            body: @tr("23 nature worlds: rain in the forest, sea shore, steppe at noon, a night pond. Click a card to listen, ▶ starts it at once."),
+            points: [@tr("Favourites and recents"), @tr("Search and collections"), @tr("Your own worlds")],
+        },
+        {
+            kicker: @tr("AMBIENT"),
+            title: @tr("A synth layer you choose"),
+            body: @tr("12 ambient presets live below the worlds. Play one on its own, or lay it over any world — iridium asks when you start a world."),
+            points: [@tr("Ambient only"), @tr("World + ambient"), @tr("World only")],
+        },
+        {
+            kicker: @tr("IMMERSION"),
+            title: @tr("A scene that breathes"),
+            body: @tr("Artwork of the world with rain, snow, embers and sparks in its own colours. F11 opens full screen; the picture button turns the animation off."),
+            points: [@tr("Full screen"), @tr("Still-image mode"), @tr("Time of day from the clock")],
+        },
+        {
+            kicker: @tr("STUDIO"),
+            title: @tr("Tune everything"),
+            body: @tr("Moods on a radar, every sound source with its distance, events and expert synth parameters. Save the result as your own world."),
+            points: [@tr("Mood radar"), @tr("Source mixer"), @tr("Space and events")],
+        },
+        {
+            kicker: @tr("ALWAYS AT HAND"),
+            title: @tr("Quiet, and there when needed"),
+            body: @tr("Closing the window keeps the sound in the tray. A compact player stays on top; start and stop on a schedule with a fade, or set a sleep timer."),
+            points: [@tr("Compact player"), @tr("Schedule and sleep timer"), @tr("Start with Windows")],
+        },
+    ];
+    property <int> count: self.slides.length;
+    property <bool> last: root.step >= root.count - 1;
+
+    background: #060B0A;
+    // swallow clicks and wheel so nothing underneath reacts
+    TouchArea { }
+
+    // artwork: one layer per slide, cross-faded; a slow drift keeps it alive
+    property <float> drift: Math.sin(animation-tick() / 9000ms * 1rad);
+    for img[i] in AppState.onboarding-images: Image {
+        source: img;
+        image-fit: cover;
+        image-rendering: smooth;
+        width: root.width * 1.08;
+        height: root.height * 1.08;
+        x: -root.width * 0.04 + root.width * 0.02 * root.drift;
+        y: -root.height * 0.04 + root.height * 0.015 * root.drift;
+        opacity: i == root.step ? 1 : 0;
+        animate opacity { duration: 700ms; easing: ease-in-out; }
+    }
+    // legibility: dark from the left and the bottom
+    Rectangle {
+        background: @linear-gradient(90deg, #060B0AF2 0%, #060B0AC0 45%, #060B0A30 100%);
+    }
+    Rectangle {
+        background: @linear-gradient(180deg, #060B0A00 55%, #060B0AE6 100%);
+    }
+
+    // brand + skip
+    Text {
+        x: 32px;
+        y: 26px;
+        text: "iridium";
+        color: Theme.text;
+        font-size: 22px;
+        font-weight: 300;
+        letter-spacing: 5px;
+    }
+    Text {
+        x: 34px;
+        y: 54px;
+        text: "by DuoHuman";
+        color: Theme.text-dim;
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+    HorizontalLayout {
+        x: 0;
+        y: 22px;
+        width: root.width - 28px;
+        height: 40px;
+        alignment: end;
+        if !root.last: Btn {
+            text: @tr("Skip");
+            kind: 1;
+            tooltip: @tr("Close the tour (Esc)");
+            clicked => { AppState.onboarding-done(); }
+        }
+    }
+
+    // the text card: re-created per step, so it slides in every time
+    property <length> pad: root.width < 900px ? 32px : 64px;
+    // a fixed card area above the progress bar; content sits at its bottom
+    for s[i] in root.slides: Rectangle {
+        x: root.pad + (i == root.step ? 0px : 28px);
+        y: 90px;
+        width: min(600px, root.width - 2 * root.pad);
+        height: root.height - 90px - 104px;
+        opacity: i == root.step ? 1 : 0;
+        animate opacity { duration: 450ms; easing: ease-out; }
+        animate x { duration: 450ms; easing: ease-out; }
+      VerticalLayout {
+        alignment: end;
+        spacing: 12px;
+        HorizontalLayout {
+            spacing: 12px;
+            alignment: start;
+            Text {
+                text: (i + 1 < 10 ? "0" : "") + (i + 1) + " / " + (root.count < 10 ? "0" : "") + root.count;
+                color: Theme.accent;
+                font-size: Theme.fs-small;
+                letter-spacing: 2px;
+            }
+            Text {
+                text: s.kicker;
+                color: Theme.text-secondary;
+                font-size: Theme.fs-small;
+                letter-spacing: 3px;
+            }
+        }
+        Text {
+            text: s.title;
+            color: Theme.text;
+            font-size: root.width < 900px ? 32px : 44px;
+            font-weight: 300;
+            wrap: word-wrap;
+        }
+        Text {
+            text: s.body;
+            color: #D5E2DA;
+            font-size: Theme.fs-body;
+            wrap: word-wrap;
+        }
+        HorizontalLayout {
+            spacing: 8px;
+            alignment: start;
+            padding-top: 4px;
+            for p in s.points: Rectangle {
+                height: 30px;
+                width: pt.preferred-width + 26px;
+                border-radius: 15px;
+                background: #FFFFFF14;
+                border-width: 1px;
+                border-color: #FFFFFF26;
+                pt := Text {
+                    text: p;
+                    color: Theme.text;
+                    font-size: Theme.fs-small;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+        }
+      }
+    }
+
+    // progress segments + navigation
+    HorizontalLayout {
+        x: root.pad;
+        y: root.height - 64px;
+        width: root.width - 2 * root.pad;
+        height: 40px;
+        spacing: 16px;
+        VerticalLayout {
+          alignment: center;
+          HorizontalLayout {
+            spacing: 6px;
+            alignment: start;
+            for s[i] in root.slides: Rectangle {
+                width: i == root.step ? 34px : 14px;
+                height: 4px;
+                border-radius: 2px;
+                background: i <= root.step ? Theme.accent : #FFFFFF33;
+                animate width, background { duration: 300ms; }
+                TouchArea {
+                    mouse-cursor: pointer;
+                    clicked => { AppState.onboarding-step = i; }
+                }
+            }
+          }
+        }
+        Rectangle { horizontal-stretch: 1; }
+        if root.step > 0: Btn {
+            text: @tr("Back");
+            kind: 1;
+            clicked => { AppState.onboarding-step = root.step - 1; }
+        }
+        Btn {
+            text: root.last ? @tr("Start listening") : @tr("Next");
+            kind: 0;
+            clicked => {
+                if (root.last) { AppState.onboarding-done(); } else { AppState.onboarding-step = root.step + 1; }
+            }
+        }
+    }
+
+    fs := FocusScope {
+        init => { self.focus(); }
+        key-pressed(e) => {
+            if (e.text == Key.RightArrow || e.text == Key.Return || e.text == " ") {
+                if (root.last) { AppState.onboarding-done(); } else { AppState.onboarding-step = root.step + 1; }
+                return accept;
+            }
+            if (e.text == Key.LeftArrow) {
+                if (root.step > 0) { AppState.onboarding-step = root.step - 1; }
+                return accept;
+            }
+            if (e.text == Key.Escape) { AppState.onboarding-done(); return accept; }
+            return accept;
+        }
+    }
+}

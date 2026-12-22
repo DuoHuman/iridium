@@ -1,0 +1,13 @@
+{
+  "text": "Wide marsh with wind in dry reeds and soft shallow water movement, very distant insects, open and calm, no music, no voices, seamless ambience loop",
+  "duration_seconds": 25.0,
+  "prompt_influence": 0.5,
+  "loop": true,
+  "model_id": "eleven_text_to_sound_v3",
+  "id": "marsh_reeds",
+  "variant": 1,
+  "category": "marsh",
+  "kind": "bed",
+  "output_format": "mp3_44100_128",
+  "generated_at": "2026-11-28T08:25:35+00:00"
+}

@@ -1,0 +1,138 @@
+# iridium — сопоставление известных пользовательских пакетов звуков с категориями.
+# spec://vibe#sound-packs
+#
+# Если в папках «Мои звуки» найдена подпапка из [[rule]].folder, её файлы,
+# совпавшие с шаблонами, вливаются в категории iridium (существующие или новые)
+# вместо отдельной «★»-категории. Несовпавшие файлы остаются «★»-звуками.
+# Шаблоны: регистр не важен; "имя*" — префикс, иначе точное имя без расширения.
+# Сами звуки пакетов в репозиторий/дистрибутив не входят (лицензия автора пакета).
+
+# ── категории, в которые вливаются пакеты ─────────────────────────────
+# kind по умолчанию для файлов категории; base_rate_per_min — для событий.
+[[category]]
+name = "birds"
+kind = "event"
+base_rate_per_min = 4
+time_of_day = ["dawn", "day"]
+
+[[category]]
+name = "night_animals"
+kind = "event"
+base_rate_per_min = 0.6
+time_of_day = ["dusk", "night"]
+
+[[category]]
+name = "forest"
+kind = "bed"
+time_of_day = ["dawn", "day"]
+
+[[category]]
+name = "forest_birds"
+kind = "event"
+base_rate_per_min = 1.2
+time_of_day = ["dawn", "day", "dusk"]
+
+[[category]]
+name = "small_animals"
+kind = "event"
+base_rate_per_min = 0.8
+time_of_day = ["day"]
+
+[[category]]
+name = "waterbirds"
+kind = "event"
+base_rate_per_min = 2
+time_of_day = ["dawn", "day", "dusk"]
+
+[[category]]
+name = "raptors"
+kind = "event"
+base_rate_per_min = 0.5
+time_of_day = ["day"]
+
+[[category]]
+name = "sea"
+kind = "bed"
+time_of_day = ["any"]
+
+[[category]]
+name = "marsh"
+kind = "bed"
+time_of_day = ["any"]
+
+[[category]]
+name = "nightingales"
+kind = "bed"
+time_of_day = ["dusk", "night", "dawn"]
+
+# ── правила для пакетов AuExtra ────────────────────────────────────────
+[[rule]]
+folder = "AuExtraForest2"
+files = ["blackcock", "woodgrouse", "crane", "landrail", "snipe"]
+category = "forest_birds"
+
+[[rule]]
+folder = "AuExtraForest2"
+files = ["deer", "fox", "lynx"]
+category = "night_animals"
+
+[[rule]]
+folder = "AuExtraForest2"
+files = ["squirrel", "marmot", "suslik"]
+category = "small_animals"
+
+[[rule]]
+folder = "AuExtraNature3"
+files = ["cormorant*", "duck*", "eider*", "goose*", "grebe*", "heron*", "loon*", "mallard*", "pelican*",
+         "pochard*", "stork*", "swan*", "flamingo*"]
+category = "waterbirds"
+
+[[rule]]
+folder = "AuExtraNature3"
+files = ["erne*", "goshawk*", "kite*", "vulture*"]
+category = "raptors"
+
+[[rule]]
+folder = "AuExtraNature4"
+files = ["GeeseDucks*"]
+category = "waterbirds"
+
+[[rule]]
+folder = "AuExtraNature4"
+files = ["OceanFly*"]
+category = "sea"
+
+[[rule]]
+folder = "AuExtraNature5"
+files = ["AlaudaGulgula", "BHWagtail", "BWarbler", "Bluetail", "GoglPipit", "LWarbler", "NZPipit", "NaumThrush",
+         "PFWarbler", "Rubythroat", "TBWarbler"]
+category = "birds"
+
+[[rule]]
+folder = "AuExtraNature5"
+files = ["ActitisMacularia", "AnasClypeata", "AnasCrecca", "AnasDiscors", "GoldenPlover", "MongDotterel", "Plover",
+         "Stint", "Terek"]
+category = "waterbirds"
+
+[[rule]]
+folder = "AuExtraNature5"
+files = ["ForestAmbiance"]
+category = "forest"
+
+[[rule]]
+folder = "AuExtraNature5"
+files = ["Marsh", "Morass"]
+category = "marsh"
+# короткие записи болота — всё равно фон
+kind = "bed"
+
+[[rule]]
+folder = "AuExtraNature5"
+files = ["Wolves"]
+category = "night_animals"
+kind = "event"
+
+[[rule]]
+folder = "AuExtraNature6"
+files = ["Nightingale*", "Swamp*"]
+category = "nightingales"

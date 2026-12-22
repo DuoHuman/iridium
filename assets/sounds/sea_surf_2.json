@@ -1,0 +1,13 @@
+{
+  "text": "Ocean waves breaking on a pebble shore, fuller surf with pebbles pulled back by the water, steady, no gulls, no music, no voices, seamless ambience loop",
+  "duration_seconds": 25.0,
+  "prompt_influence": 0.5,
+  "loop": true,
+  "model_id": "eleven_text_to_sound_v3",
+  "id": "sea_surf",
+  "variant": 2,
+  "category": "sea",
+  "kind": "bed",
+  "output_format": "mp3_44100_128",
+  "generated_at": "2026-11-28T08:25:06+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "text": "Steady gentle rain falling on forest leaves and soft ground, close and even, no thunder, no music, seamless ambience loop",
+  "duration_seconds": 22.0,
+  "prompt_influence": 0.5,
+  "loop": true,
+  "model_id": "eleven_text_to_sound_v3",
+  "id": "rain_light",
+  "variant": 1,
+  "category": "rain",
+  "kind": "bed",
+  "output_format": "mp3_44100_128",
+  "generated_at": "2026-11-27T06:46:44+00:00"
+}

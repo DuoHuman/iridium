@@ -1,0 +1,147 @@
+# iridium — ambient presets, chosen independently of the nature-sound world.
+# spec://vibe#ambients
+# An ambient replaces the world's synth layer: moods, params, animate.
+# The world keeps its nature sounds, distances and time of day.
+
+[[ambient]]
+id = "dawn_haze"
+cover = "ambient"
+scene = "aurora_waves"
+name_en = "Dawn Haze"
+name_ru = "Рассветная дымка"
+blurb_en = "Soft, airy drone that slowly opens up"
+blurb_ru = "Мягкий воздушный дрон, медленно раскрывается"
+moods = { calm = 0.7, ethereal = 0.3 }
+params = { drone = 0.3 }
+animate = [0.3, 0.15]
+
+[[ambient]]
+id = "warm_glow"
+cover = "autumn_forest"
+scene = "autumn"
+name_en = "Warm Glow"
+name_ru = "Тёплое сияние"
+blurb_en = "Bright warm pads with light bells"
+blurb_ru = "Светлые тёплые пэды с лёгкими колоколами"
+moods = { warm = 0.6, calm = 0.4 }
+params = { brightness = 0.6, modal = 0.15 }
+animate = [0.3, 0.2]
+
+[[ambient]]
+id = "still_water"
+cover = "waterfall"
+scene = "waterfall"
+name_en = "Still Water"
+name_ru = "Тихая вода"
+blurb_en = "Sparse, meditative resonances"
+blurb_ru = "Редкие медитативные резонансы"
+moods = { calm = 0.6, ethereal = 0.4 }
+params = { density = 0.2, modal = 0.45 }
+animate = [0.2, 0.08]
+
+[[ambient]]
+id = "night_veil"
+cover = "desert_night"
+scene = "desert"
+name_en = "Night Veil"
+name_ru = "Ночная пелена"
+blurb_en = "Dark, muffled night drone"
+blurb_ru = "Тёмный приглушённый ночной дрон"
+moods = { night = 0.6, dark = 0.4 }
+params = { brightness = 0.22 }
+animate = [0.35, 0.12]
+
+[[ambient]]
+id = "ember_hum"
+cover = "fireplace"
+scene = "fireplace"
+name_en = "Ember Hum"
+name_ru = "Тлеющие угли"
+blurb_en = "Warm tape-saturated hum"
+blurb_ru = "Тёплый гул с плёночной насыщенностью"
+moods = { warm = 0.6, night = 0.4 }
+params = { warmth = 0.85, tape = 0.6 }
+animate = [0.3, 0.12]
+
+[[ambient]]
+id = "city_lights"
+cover = "urban_rain"
+scene = "city_rain"
+name_en = "City Lights"
+name_ru = "Огни города"
+blurb_en = "Hazy nocturnal pads with tape wobble"
+blurb_ru = "Дымчатые ночные пэды с плавающей плёнкой"
+moods = { night = 0.5, ethereal = 0.5 }
+params = { tape = 0.75, wow = 0.45 }
+animate = [0.35, 0.15]
+
+[[ambient]]
+id = "frost_air"
+cover = "mountain_wind"
+scene = "mountains"
+name_en = "Frost Air"
+name_ru = "Морозный воздух"
+blurb_en = "Cold noise bed and icy overtones"
+blurb_ru = "Холодный шумовой фон и ледяные обертоны"
+moods = { frozen = 0.8, dark = 0.2 }
+params = { noise_bed = 0.6, noise_color = 0.3 }
+animate = [0.45, 0.25]
+
+[[ambient]]
+id = "storm_depth"
+cover = "distant_thunder"
+scene = "thunder"
+name_en = "Storm Depth"
+name_ru = "Грозовая глубина"
+blurb_en = "Heavy, long-decaying low end"
+blurb_ru = "Тяжёлый низ с долгим затуханием"
+moods = { dark = 0.7, warm = 0.3 }
+params = { decay = 0.9, bloom = 0.35 }
+animate = [0.4, 0.2]
+
+[[ambient]]
+id = "deep_space"
+cover = "deep_space"
+scene = "space"
+name_en = "Deep Space"
+name_ru = "Глубокий космос"
+blurb_en = "Vast reverb, slow blooming drone"
+blurb_ru = "Огромное пространство, медленно расцветающий дрон"
+moods = { ethereal = 0.7, frozen = 0.3 }
+params = { space = 1.0, decay = 1.0, bloom = 0.6, drone = 0.4 }
+animate = [0.5, 0.1]
+
+[[ambient]]
+id = "tape_dreams"
+cover = "underwater"
+scene = "underwater"
+name_en = "Tape Dreams"
+name_ru = "Ленточные сны"
+blurb_en = "Warm, wobbly lo-fi pads"
+blurb_ru = "Тёплые плавающие lo-fi пэды"
+moods = { warm = 0.7, calm = 0.3 }
+params = { tape = 0.95, wow = 0.75, warmth = 0.8, brightness = 0.35 }
+animate = [0.45, 0.2]
+
+[[ambient]]
+id = "dark_drone"
+scene = "storm"
+name_en = "Dark Drone"
+name_ru = "Тёмный дрон"
+blurb_en = "Deep, dark sustained drone"
+blurb_ru = "Глубокий тёмный протяжный дрон"
+moods = { dark = 0.8, night = 0.2 }
+params = { drone = 1.0, pad = 0.2, noise_bed = 0.5, brightness = 0.12 }
+animate = [0.4, 0.08]
+
+[[ambient]]
+id = "glass_bells"
+cover = "aurora"
+scene = "aurora"
+name_en = "Glass Bells"
+name_ru = "Стеклянные колокола"
+blurb_en = "Crystalline bells over a thin drone"
+blurb_ru = "Хрустальные колокола над тонким дроном"
+moods = { frozen = 0.6, ethereal = 0.4 }
+params = { modal = 1.0, density = 0.55, warmth = 0.05, drone = 0.15 }
+animate = [0.35, 0.2]

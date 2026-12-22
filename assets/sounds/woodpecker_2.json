@@ -1,0 +1,13 @@
+{
+  "text": "Woodpecker drumming on a tree trunk in the distance, short burst, one-shot",
+  "duration_seconds": 3.0,
+  "prompt_influence": 0.5,
+  "loop": false,
+  "model_id": "eleven_text_to_sound_v3",
+  "id": "woodpecker",
+  "variant": 2,
+  "category": "birds",
+  "kind": "event",
+  "output_format": "mp3_44100_128",
+  "generated_at": "2026-11-27T09:30:31+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "text": "A porcelain coffee cup placed on a saucer with a soft clink and a spoon tap, close, isolated, no voices, no music, one-shot",
+  "duration_seconds": 2.0,
+  "prompt_influence": 0.5,
+  "loop": false,
+  "model_id": "eleven_text_to_sound_v3",
+  "id": "cup_clink",
+  "variant": 1,
+  "category": "cafe",
+  "kind": "event",
+  "output_format": "mp3_44100_128",
+  "generated_at": "2026-11-28T08:25:54+00:00"
+}

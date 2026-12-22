@@ -1,0 +1,821 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Immersion"
+msgstr "Погружение"
+
+msgid "Worlds"
+msgstr "Миры"
+
+msgid "Studio"
+msgstr "Студия"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "DuoHuman AI products"
+msgstr "Продукты DuoHuman AI"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "You can close it in a few seconds"
+msgstr "Закрыть можно через несколько секунд"
+
+msgid "Open website"
+msgstr "Открыть сайт"
+
+msgid "Watch video"
+msgstr "Смотреть видео"
+
+msgid "Previous"
+msgstr "Назад"
+
+msgid "Next"
+msgstr "Далее"
+
+msgid "You can close this in {} s"
+msgstr "Закрыть можно через {} с"
+
+msgid "It appears rarely: a few times per session at most"
+msgstr "Появляется редко: не более нескольких раз за сеанс"
+
+msgid "Keep on top"
+msgstr "Поверх окон"
+
+msgid "Open the main window"
+msgstr "Открыть главное окно"
+
+msgid "Pause (Space)"
+msgstr "Пауза (Space)"
+
+msgid "Play (Space)"
+msgstr "Играть (Space)"
+
+msgid "Unmute"
+msgstr "Включить звук"
+
+msgid "Mute"
+msgstr "Выключить звук"
+
+msgid "Volume"
+msgstr "Громкость"
+
+msgid "Stop: silence and reset the session time"
+msgstr "Стоп: тишина и сброс времени сессии"
+
+msgid "WELCOME"
+msgstr "ДОБРО ПОЖАЛОВАТЬ"
+
+msgid "Living worlds of sound"
+msgstr "Живые звуковые миры"
+
+msgid "iridium builds endless, never-repeating soundscapes from a live synthesizer and real nature recordings — a calm background for focus, work, rest and sleep."
+msgstr "iridium собирает бесконечные, неповторяющиеся звуковые пространства из живого синтезатора и настоящих записей природы — спокойный фон для фокуса, работы, отдыха и сна."
+
+msgid "No loops"
+msgstr "Без петель"
+
+msgid "Every hour sounds different"
+msgstr "Каждый час звучит по-новому"
+
+msgid "Works quietly in the tray"
+msgstr "Тихо работает из трея"
+
+msgid "WORLDS"
+msgstr "МИРЫ"
+
+msgid "Pick a place to be"
+msgstr "Выберите, где побыть"
+
+msgid "23 nature worlds: rain in the forest, sea shore, steppe at noon, a night pond. Click a card to listen, ▶ starts it at once."
+msgstr "23 мира природы: дождь в лесу, морской берег, полдень в степи, ночной пруд. Нажмите на карточку, чтобы послушать, ▶ запускает сразу."
+
+msgid "Favourites and recents"
+msgstr "Избранное и недавние"
+
+msgid "Search and collections"
+msgstr "Поиск и коллекции"
+
+msgid "Your own worlds"
+msgstr "Свои миры"
+
+msgid "AMBIENT"
+msgstr "АМБИЕНТ"
+
+msgid "A synth layer you choose"
+msgstr "Синтезатор, который выбираете вы"
+
+msgid "12 ambient presets live below the worlds. Play one on its own, or lay it over any world — iridium asks when you start a world."
+msgstr "12 пресетов амбиента — под мирами. Слушайте их отдельно или поверх любого мира: iridium спросит при включении мира."
+
+msgid "Ambient only"
+msgstr "Только амбиент"
+
+msgid "World + ambient"
+msgstr "Мир + амбиент"
+
+msgid "World only"
+msgstr "Только мир"
+
+msgid "IMMERSION"
+msgstr "ПОГРУЖЕНИЕ"
+
+msgid "A scene that breathes"
+msgstr "Сцена, которая дышит"
+
+msgid "Artwork of the world with rain, snow, embers and sparks in its own colours. F11 opens full screen; the picture button turns the animation off."
+msgstr "Иллюстрация мира с дождём, снегом, искрами костра и огоньками в его собственных цветах. F11 — полный экран, кнопка с картинкой выключает анимацию."
+
+msgid "Full screen"
+msgstr "Полный экран"
+
+msgid "Still-image mode"
+msgstr "Режим картинки"
+
+msgid "Time of day from the clock"
+msgstr "Время суток по часам"
+
+msgid "STUDIO"
+msgstr "СТУДИЯ"
+
+msgid "Tune everything"
+msgstr "Настройте всё"
+
+msgid "Moods on a radar, every sound source with its distance, events and expert synth parameters. Save the result as your own world."
+msgstr "Настроения на радаре, каждый источник звука и его дальность, события и экспертные параметры синтеза. Сохраните результат как свой мир."
+
+msgid "Mood radar"
+msgstr "Радар настроений"
+
+msgid "Source mixer"
+msgstr "Микшер источников"
+
+msgid "Space and events"
+msgstr "Пространство и события"
+
+msgid "ALWAYS AT HAND"
+msgstr "ВСЕГДА РЯДОМ"
+
+msgid "Quiet, and there when needed"
+msgstr "Не мешает и всегда под рукой"
+
+msgid "Closing the window keeps the sound in the tray. A compact player stays on top; start and stop on a schedule with a fade, or set a sleep timer."
+msgstr "При закрытии окна звук остаётся в трее. Компактный плеер — поверх окон; старт и стоп по расписанию с затуханием или таймер сна."
+
+msgid "Compact player"
+msgstr "Компактный плеер"
+
+msgid "Schedule and sleep timer"
+msgstr "Расписание и таймер сна"
+
+msgid "Start with Windows"
+msgstr "Запускать с Windows"
+
+msgid "Skip"
+msgstr "Пропустить"
+
+msgid "Close the tour (Esc)"
+msgstr "Закрыть знакомство (Esc)"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Start listening"
+msgstr "Начать слушать"
+
+msgid "Sound mode"
+msgstr "Режим звучания"
+
+msgid "Variability"
+msgstr "Вариативность"
+
+msgid "Sound mode and variability"
+msgstr "Режим звучания и вариативность"
+
+msgid "Animation on — click to show a still image of the world"
+msgstr "Анимация включена — нажмите, чтобы показать неподвижное изображение мира"
+
+msgid "Still image — click to turn the animation on"
+msgstr "Неподвижное изображение — нажмите, чтобы включить анимацию"
+
+msgid "Full screen (F11)"
+msgstr "Полный экран (F11)"
+
+msgid "Audio device unavailable — retrying every 3 s. Check Settings → Playback."
+msgstr "Аудиоустройство недоступно — повторяем каждые 3 с. Проверьте «Настройки → Воспроизведение»."
+
+msgid "Tune this world"
+msgstr "Настроить мир"
+
+msgid "Open the Studio with a draft of this world"
+msgstr "Открыть студию с черновиком этого мира"
+
+msgid "Session time {}"
+msgstr "Время сессии {}"
+
+msgid "Exit full screen (Esc)"
+msgstr "Выйти из полного экрана (Esc)"
+
+msgid "Esc — exit"
+msgstr "Esc — выйти"
+
+msgid "Playback, graphics and app behaviour"
+msgstr "Воспроизведение, графика и поведение приложения"
+
+msgid "Playback"
+msgstr "Воспроизведение"
+
+msgid "Audio device and how worlds change"
+msgstr "Аудиоустройство и смена миров"
+
+msgid "Output device"
+msgstr "Устройство вывода"
+
+msgid "World transition"
+msgstr "Смена мира"
+
+msgid "Morph time when switching worlds"
+msgstr "Время плавного перехода между мирами"
+
+msgid " s"
+msgstr " с"
+
+msgid "Ask about the ambient when picking a world"
+msgstr "Спрашивать про амбиент при выборе мира"
+
+msgid "Off: the last answer is used (world + ambient or world only)"
+msgstr "Если выключено — используется последний ответ (мир + амбиент или только мир)"
+
+msgid "Auto-change every"
+msgstr "Автосмена каждые"
+
+msgid " min"
+msgstr " мин"
+
+msgid "Visuals"
+msgstr "Визуализация"
+
+msgid "Look and load of the living scene"
+msgstr "Вид и нагрузка живой сцены"
+
+msgid "Scene"
+msgstr "Сцена"
+
+msgid "Living scene: world artwork with weather particles; worlds without artwork use the abstract visualizer."
+msgstr "Живая сцена: иллюстрация мира с частицами погоды; миры без иллюстрации показывают абстрактную визуализацию."
+
+msgid "Frame rate"
+msgstr "Частота кадров"
+
+msgid "30 fps"
+msgstr "30 к/с"
+
+msgid "15 fps"
+msgstr "15 к/с"
+
+msgid "Eco 8 fps"
+msgstr "Эко 8 к/с"
+
+msgid "Reduced motion"
+msgstr "Сниженная анимация"
+
+msgid "No camera drift, particles or thunder glow"
+msgstr "Без движения камеры, частиц и отсветов грозы"
+
+msgid "Window and language"
+msgstr "Окно и язык"
+
+msgid "Compact player and system tray"
+msgstr "Компактный плеер и системный трей"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "Close to tray"
+msgstr "Закрывать в трей"
+
+msgid "Closing the window keeps the sound playing; quit from the tray menu"
+msgstr "Закрытие окна не останавливает звук; выход — из меню трея"
+
+msgid "Compact player on top"
+msgstr "Компактный плеер поверх окон"
+
+msgid "Restore session"
+msgstr "Восстанавливать сессию"
+
+msgid "Start with the last world and its edits"
+msgstr "Запускаться с последним миром и его правками"
+
+msgid "Time of day"
+msgstr "Время суток"
+
+msgid "Follow sunrise and sunset at your location"
+msgstr "По восходу и закату в вашем месте"
+
+msgid "Latitude"
+msgstr "Широта"
+
+msgid "Longitude"
+msgstr "Долгота"
+
+msgid "Shift, min"
+msgstr "Сдвиг, мин"
+
+msgid "Schedule and sleep"
+msgstr "Расписание и сон"
+
+msgid "Daily start / stop with a fade, sleep timer"
+msgstr "Ежедневный старт / стоп с затуханием, таймер сна"
+
+msgid "Start at"
+msgstr "Старт в"
+
+msgid "Stop at"
+msgstr "Стоп в"
+
+msgid "After stop"
+msgstr "После остановки"
+
+msgid "Sleep timer"
+msgstr "Таймер сна"
+
+msgid "Start-up and keys"
+msgstr "Запуск и клавиши"
+
+msgid "Windows autostart and keyboard shortcuts"
+msgstr "Автозапуск с Windows и горячие клавиши"
+
+msgid "Starts hidden in the tray"
+msgstr "Запускается свёрнутым в трей"
+
+msgid "Play right after autostart"
+msgstr "Сразу играть после автозапуска"
+
+msgid "My sounds"
+msgstr "Мои звуки"
+
+msgid "Folders with your own sounds: every sub-folder becomes a sound source; known packs (AuExtra) merge into iridium sounds"
+msgstr "Папки с вашими звуками: каждая подпапка — источник звука; известные пакеты (AuExtra) вливаются в звуки iridium"
+
+msgid "Rescan"
+msgstr "Пересканировать"
+
+msgid "Open folder"
+msgstr "Открыть папку"
+
+msgid "Resources"
+msgstr "Ресурсы"
+
+msgid "Encrypted sound packs shipped with iridium and their updates"
+msgstr "Зашифрованные пакеты звуков iridium и их обновления"
+
+msgid "Update source"
+msgstr "Источник обновлений"
+
+msgid "https://… address of the resource manifest (JSON)"
+msgstr "https://… адрес манифеста ресурсов (JSON)"
+
+msgid "Nothing about you is sent: only the manifest and the packs are downloaded. Packs are verified (checksum and header) before they are used."
+msgstr "О вас ничего не передаётся: скачиваются только манифест и пакеты. Перед использованием пакеты проверяются (контрольная сумма и заголовок)."
+
+msgid "Check for updates"
+msgstr "Проверить обновления"
+
+msgid "Download / update"
+msgstr "Скачать / обновить"
+
+msgid "Check for updates on start"
+msgstr "Проверять обновления при запуске"
+
+msgid "Only checks; downloading always needs your click"
+msgstr "Только проверка; загрузка — всегда по вашему нажатию"
+
+msgid "Cache decoded sounds"
+msgstr "Кэшировать декодированные звуки"
+
+msgid "Faster start with large sound folders; uses disk space in the data folder, bound to this computer"
+msgstr "Быстрее запуск с большими папками звуков; занимает место в папке данных, привязан к этому компьютеру"
+
+msgid "About"
+msgstr "О приложении"
+
+msgid "Version, components and licences"
+msgstr "Версия, компоненты и лицензии"
+
+msgid "Made by"
+msgstr "Разработчик"
+
+msgid "Show the tour"
+msgstr "Показать знакомство"
+
+msgid "Walk through what iridium can do"
+msgstr "Пройтись по возможностям iridium"
+
+msgid "Open the DuoHuman website in the browser"
+msgstr "Открыть сайт DuoHuman в браузере"
+
+msgid "WHAT IT IS"
+msgstr "ЧТО ЭТО"
+
+msgid "iridium is a generative ambient player: it builds endless, never-repeating soundscapes from a live synthesizer and real nature recordings. It is made for focus, work, reading, rest and sleep — a calm background that does not loop and does not demand attention."
+msgstr "iridium — генеративный эмбиент-плеер: он собирает бесконечные, неповторяющиеся звуковые пространства из живого синтезатора и настоящих записей природы. Он нужен для концентрации, работы, чтения, отдыха и сна — спокойный фон, который не зацикливается и не требует внимания."
+
+msgid "A world combines nature sounds (rain, forest, birds, sea, fire, city…) placed near and far in space with an ambient synth layer whose mood follows the time of day."
+msgstr "Мир сочетает звуки природы (дождь, лес, птицы, море, огонь, город…), расставленные вблизи и вдали, с синтезаторным эмбиентом, настроение которого следует за временем суток."
+
+msgid "HOW TO USE"
+msgstr "КАК ПОЛЬЗОВАТЬСЯ"
+
+msgid "1. Open Worlds and click a world card to listen; ▶ on a card starts it right away."
+msgstr "1. Откройте «Миры» и нажмите на карточку мира, чтобы послушать; ▶ на карточке сразу запускает его."
+
+msgid "2. Below the worlds, pick an ambient: it plays on its own («Ambient only»); click a world again to bring the nature sounds back over it."
+msgstr "2. Ниже миров выберите амбиент: он звучит сам по себе («Только эмбиент»); нажмите на мир, чтобы вернуть поверх него звуки природы."
+
+msgid "3. Immersion shows the living scene of the world; F11 opens full screen, the picture button switches the animation off."
+msgstr "3. «Погружение» показывает живую сцену мира; F11 — полный экран, кнопка с картинкой выключает анимацию."
+
+msgid "4. Studio tunes everything: moods, sound sources and their distance, events, time of day; save the result as your own world."
+msgstr "4. В «Студии» настраивается всё: настроения, источники звука и их дальность, события, время суток; результат сохраняется как ваш мир."
+
+msgid "5. The dock keeps play/pause, sound mode, variability and volume at hand; closing the window keeps the sound in the system tray."
+msgstr "5. Нижняя панель держит под рукой воспроизведение, режим звучания, вариативность и громкость; при закрытии окна звук продолжает играть из трея."
+
+msgid "FEATURES"
+msgstr "ВОЗМОЖНОСТИ"
+
+msgid "• Generative synthesis and real recordings mixed live: no loops, every hour sounds different."
+msgstr "• Генеративный синтез и настоящие записи смешиваются вживую: никаких петель, каждый час звучит по-новому."
+
+msgid "• 23 nature worlds and 12 ambient presets that combine freely; favourites, recents, search and collections."
+msgstr "• 23 мира природы и 12 пресетов амбиента, которые свободно сочетаются; избранное, недавние, поиск и коллекции."
+
+msgid "• Time of day follows the system clock and the sun at your location."
+msgstr "• Время суток следует за системными часами и солнцем в вашей местности."
+
+msgid "• Studio with a mood radar, per-source mixer, spatial distances, events and expert parameters."
+msgstr "• Студия с радаром настроений, микшером источников, пространственными дистанциями, событиями и экспертными параметрами."
+
+msgid "• Living scenes with weather particles, a still-image mode, full screen and a compact always-on-top player."
+msgstr "• Живые сцены с частицами погоды, режим неподвижной картинки, полный экран и компактный плеер поверх окон."
+
+msgid "• Daily start and stop with a fade, sleep timer, autostart with Windows, your own sound folders."
+msgstr "• Ежедневный старт и стоп с затуханием, таймер сна, автозапуск с Windows, собственные папки звуков."
+
+msgid "• Encrypted resource packs with verified downloadable updates."
+msgstr "• Зашифрованные пакеты ресурсов с проверяемыми обновлениями по сети."
+
+msgid "CREDITS AND LICENCES"
+msgstr "АВТОРЫ И ЛИЦЕНЗИИ"
+
+msgid "Inter typeface — SIL Open Font License 1.1 (ui/fonts/Inter-OFL.txt)."
+msgstr "Шрифт Inter — SIL Open Font License 1.1 (ui/fonts/Inter-OFL.txt)."
+
+msgid "User interface built with Slint under the Slint Royalty-free License 2.0."
+msgstr "Интерфейс построен на Slint по лицензии Slint Royalty-free License 2.0."
+
+msgid "Nature sound primitives generated with ElevenLabs Sound Effects."
+msgstr "Природные звуки-примитивы сгенерированы с помощью ElevenLabs Sound Effects."
+
+msgid "AuExtra nature recordings come from Aura (umopit.ru)."
+msgstr "Природные записи AuExtra взяты из Aura (umopit.ru)."
+
+msgid "World cover images are generated concept art."
+msgstr "Обложки миров — сгенерированный концепт-арт."
+
+msgid "Open data folder"
+msgstr "Открыть папку данных"
+
+msgid "Back to auto: the value follows the mood mix again"
+msgstr "Вернуть авто: значение снова следует смеси настроений"
+
+msgid "Atmosphere character"
+msgstr "Характер атмосферы"
+
+msgid "Independent mood weights — not normalised to 100"
+msgstr "Независимые веса настроений — не нормируются к 100"
+
+msgid "Radar"
+msgstr "Радар"
+
+msgid "Exact values"
+msgstr "Точная настройка"
+
+msgid "Switch between the radar and six exact sliders"
+msgstr "Переключить радар и шесть точных слайдеров"
+
+msgid "Follows the clock now; picking one by hand switches the clock off"
+msgstr "Сейчас по часам; ручной выбор отключит режим «по часам»"
+
+msgid "Light and which sound events can happen"
+msgstr "Освещение и какие звуковые события возможны"
+
+msgid "Sound layers"
+msgstr "Слои звучания"
+
+msgid "Balance of the generated ambient and natural sounds"
+msgstr "Баланс генеративного эмбиента и природных звуков"
+
+msgid "Nature sounds"
+msgstr "Звуки природы"
+
+msgid "app-wide level, not saved with the world"
+msgstr "общий уровень, не сохраняется в мире"
+
+msgid "Ambient"
+msgstr "Эмбиент"
+
+msgid "How much the world changes by itself: activity drift, swells, pitch and key changes"
+msgstr "Насколько мир меняется сам: дрейф активности, нарастания, высота и смена тональности"
+
+msgid "Nature sound mixer"
+msgstr "Микшер природных звуков"
+
+msgid "Values are source weights (how often and how present), not exact loudness"
+msgstr "Значения — веса источников (как часто и насколько заметно), а не точная громкость"
+
+msgid "Filter sources"
+msgstr "Фильтр источников"
+
+msgid "No sources match the filter"
+msgstr "Нет источников под фильтр"
+
+msgid "Scene context"
+msgstr "Контекст сцены"
+
+msgid "Current world configuration"
+msgstr "Текущая конфигурация мира"
+
+msgid "DISTANCE"
+msgstr "ДИСТАНЦИЯ"
+
+msgid "Near"
+msgstr "Близко"
+
+msgid "How close events can sound (same value as in the Space tab)"
+msgstr "Насколько близко могут звучать события (то же значение, что во вкладке «Пространство»)"
+
+msgid "Far"
+msgstr "Далеко"
+
+msgid "How far events can sound (same value as in the Space tab)"
+msgstr "Насколько далеко могут звучать события (то же значение, что во вкладке «Пространство»)"
+
+msgid "Level"
+msgstr "Уровень"
+
+msgid "not saved with the world"
+msgstr "не сохраняется в мире"
+
+msgid "Sound character"
+msgstr "Характер звучания"
+
+msgid "Parameters of the generative synthesis; ↺ returns a value to the mood mix"
+msgstr "Параметры генеративного синтеза; ↺ возвращает значение к смеси настроений"
+
+msgid "SYNTH VOICES"
+msgstr "ГОЛОСА СИНТЕЗА"
+
+msgid "Sound field"
+msgstr "Звуковое поле"
+
+msgid "Illustration driven by the live sound — not an FFT analyser"
+msgstr "Иллюстрация по живому звуку — не анализатор FFT"
+
+msgid "Ambient level"
+msgstr "Уровень эмбиента"
+
+msgid "Tape and feedback parameters are in the Expert tab."
+msgstr "Параметры ленты и обратной связи — во вкладке «Эксперт»."
+
+msgid "Acoustic scene"
+msgstr "Акустическая сцена"
+
+msgid "Distances and spatial effects"
+msgstr "Дистанции и пространственные эффекты"
+
+msgid "Distance: near"
+msgstr "Дистанция: близко"
+
+msgid "Closest position of events: louder, brighter"
+msgstr "Ближайшее положение событий: громче и ярче"
+
+msgid "Distance: far"
+msgstr "Дистанция: далеко"
+
+msgid "Farthest position of events: quieter, darker"
+msgstr "Дальнее положение событий: тише и глуше"
+
+msgid "Near and far are independent, not one crossfader. Each event picks a random distance between them."
+msgstr "«Близко» и «далеко» независимы, это не один кроссфейдер. Каждое событие выбирает случайную дистанцию между ними."
+
+msgid "Spatial model"
+msgstr "Пространственная модель"
+
+msgid "A schematic of near and far sources — not real coordinates"
+msgstr "Условная схема ближних и дальних источников — не реальные координаты"
+
+msgid "World dynamics"
+msgstr "Динамика мира"
+
+msgid "Variability, auto-change and generation"
+msgstr "Вариативность, автосмена и генерация"
+
+msgid "Auto-change (Journey)"
+msgstr "Автосмена («Путешествие»)"
+
+msgid "Every few minutes a new random world morphs in. Picking a world by hand turns it off."
+msgstr "Раз в несколько минут плавно приходит новый случайный мир. Ручной выбор мира её выключает."
+
+msgid "Every"
+msgstr "Каждые"
+
+msgid "Transition"
+msgstr "Переход"
+
+msgid "Morph time when switching worlds (also used by auto-change)"
+msgstr "Время плавного перехода между мирами (и для автосмены)"
+
+msgid "New random world"
+msgstr "Новый случайный мир"
+
+msgid "The generator builds a new world for the current mode and time of day and morphs into it"
+msgstr "Генератор строит новый мир для текущего режима и времени суток и плавно переходит в него"
+
+msgid "The new world appears in Worlds → Generated (this session only). Saved worlds are never changed; save it from the Studio to keep it."
+msgstr "Новый мир появится в «Мирах» → «Сгенерированные» (только в этой сессии). Сохранённые миры не меняются; чтобы оставить мир, сохраните его в студии."
+
+msgid "Recent events"
+msgstr "Последние события"
+
+msgid "Real data from the engine (polled 20 times a second)"
+msgstr "Реальные данные движка (опрос 20 раз в секунду)"
+
+msgid "No events yet"
+msgstr "Событий пока нет"
+
+msgid "Events (a wolf, thunder, a bird…) appear while the world plays and has event sources above zero."
+msgstr "События (волк, гром, птица…) появляются, пока мир играет и у источников событий вес больше нуля."
+
+msgid "Events this session"
+msgstr "Событий за сессию"
+
+msgid "Last event"
+msgstr "Последнее событие"
+
+msgid "Low-level parameters"
+msgstr "Низкоуровневые параметры"
+
+msgid "Original ranges and algorithms; values are normalised 0–100"
+msgstr "Исходные диапазоны и алгоритмы; значения нормированы 0–100"
+
+msgid "MOTION"
+msgstr "ДВИЖЕНИЕ"
+
+msgid "Animation depth"
+msgstr "Глубина «дыхания»"
+
+msgid "How far parameters breathe around their values"
+msgstr "Насколько параметры «дышат» вокруг своих значений"
+
+msgid "Animation rate"
+msgstr "Скорость «дыхания»"
+
+msgid "How fast parameters breathe"
+msgstr "Как быстро параметры «дышат»"
+
+msgid "Diagnostics"
+msgstr "Диагностика"
+
+msgid "Live data of the audio engine"
+msgstr "Данные аудиодвижка в реальном времени"
+
+msgid "World studio"
+msgstr "Создание мира"
+
+msgid "Draft — changed"
+msgstr "Черновик — изменён"
+
+msgid "No changes"
+msgstr "Без изменений"
+
+msgid "Live preview"
+msgstr "Предпрослушивание в реальном времени"
+
+msgid "Reset"
+msgstr "Сбросить"
+
+msgid "Discard all draft changes and return to the saved world"
+msgstr "Отбросить все правки черновика и вернуться к сохранённому миру"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Save as a new world or overwrite your own world"
+msgstr "Сохранить как новый мир или перезаписать свой"
+
+msgid "Atmosphere"
+msgstr "Атмосфера"
+
+msgid "Nature"
+msgstr "Природа"
+
+msgid "Space"
+msgstr "Пространство"
+
+msgid "Events"
+msgstr "События"
+
+msgid "Expert"
+msgstr "Эксперт"
+
+msgid "Playing"
+msgstr "Играет"
+
+msgid "Remove from favourites"
+msgstr "Убрать из избранного"
+
+msgid "Add to favourites"
+msgstr "В избранное"
+
+msgid "More actions"
+msgstr "Ещё действия"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Play"
+msgstr "Играть"
+
+msgid "Tune in Studio"
+msgstr "Настроить в студии"
+
+msgid "Duplicate"
+msgstr "Дублировать"
+
+msgid "Rename"
+msgstr "Переименовать"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Selected"
+msgstr "Выбран"
+
+msgid "LIBRARY"
+msgstr "БИБЛИОТЕКА"
+
+msgid "COLLECTIONS"
+msgstr "КОЛЛЕКЦИИ"
+
+msgid "Sound worlds"
+msgstr "Звуковые миры"
+
+msgid "Pick an environment or create your own"
+msgstr "Выберите среду или создайте собственную"
+
+msgid "Create world"
+msgstr "Создать мир"
+
+msgid "New draft in the Studio from the current world; saved worlds are not changed"
+msgstr "Новый черновик в студии из текущего мира; сохранённые миры не меняются"
+
+msgid "All"
+msgstr "Все"
+
+msgid "Search worlds, sounds…"
+msgstr "Поиск миров, звуков…"
+
+msgid "The synth layer, chosen separately: it plays over any world and keeps its nature sounds"
+msgstr "Синтезаторный слой выбирается отдельно: он звучит поверх любого мира, а звуки природы остаются"
+
+msgid "Nothing found"
+msgstr "Ничего не найдено"
+
+msgid "No favourites yet"
+msgstr "В избранном пока пусто"
+
+msgid "No worlds of your own yet"
+msgstr "Своих миров пока нет"
+
+msgid "Nothing played yet"
+msgstr "Пока ничего не играло"
+
+msgid "No generated worlds in this session"
+msgstr "В этой сессии миров ещё не генерировали"
+
+msgid "Try another word or clear the filters"
+msgstr "Попробуйте другое слово или сбросьте фильтры"
+
+msgid "Mark worlds with the heart to keep them here"
+msgstr "Отмечайте миры сердечком, чтобы они были здесь"
+
+msgid "Tune a world in the Studio and save a copy"
+msgstr "Настройте мир в студии и сохраните копию"
+
+msgid "Studio → Events → New random world"
+msgstr "Студия → События → Новый случайный мир"

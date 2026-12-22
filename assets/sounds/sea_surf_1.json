@@ -1,0 +1,13 @@
+{
+  "text": "Gentle sea surf on a sandy beach, small waves rolling in and washing back softly, calm, no gulls, no music, no voices, seamless ambience loop",
+  "duration_seconds": 25.0,
+  "prompt_influence": 0.5,
+  "loop": true,
+  "model_id": "eleven_text_to_sound_v3",
+  "id": "sea_surf",
+  "variant": 1,
+  "category": "sea",
+  "kind": "bed",
+  "output_format": "mp3_44100_128",
+  "generated_at": "2026-11-28T08:25:02+00:00"
+}

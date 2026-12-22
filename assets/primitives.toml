@@ -1,0 +1,410 @@
+# DH Vibe — манифест примитивов. spec://vibe#primitives, spec://vibe#elevenlabs
+# kind = "bed" (бесшовный луп) | "event" (one-shot для стохастического планировщика)
+# Файлы: assets/sounds/<id>_<n>.mp3 (n = 1..variants). Генерация: tools/gen_primitives.py
+# Промпты на английском — так модель ElevenLabs работает точнее.
+# variant_prompts (опц.): промпт для варианта i = variant_prompts[i-1]; пустая строка → prompt.
+# Все bed-примитивы одной категории звучат одновременно (слоями), варианты одного — чередуются.
+
+[defaults]
+model_id = "eleven_text_to_sound_v3"
+output_format = "mp3_44100_128"
+prompt_influence = 0.5
+
+# ───────────── Погода ─────────────
+[[primitive]]
+id = "rain_light"
+category = "rain"
+kind = "bed"
+duration_s = 22
+variants = 2
+time_of_day = ["any"]
+prompt = "Steady gentle rain falling on forest leaves and soft ground, close and even, no thunder, no music, seamless ambience loop"
+
+[[primitive]]
+id = "rain_heavy_roof"
+category = "rain"
+kind = "bed"
+duration_s = 22
+variants = 2
+time_of_day = ["any"]
+prompt = "Heavy rain drumming on a wooden roof with gutters dripping, cozy indoor perspective, no thunder, seamless ambience loop"
+
+[[primitive]]
+id = "thunder"
+category = "thunder"
+kind = "event"
+base_rate_per_min = 0.8
+duration_s = 9
+variants = 3
+requires = ["rain"]
+time_of_day = ["any"]
+prompt = "Single distant rolling thunder rumble fading out slowly, no rain sound, one-shot"
+
+[[primitive]]
+id = "wind_soft"
+category = "wind"
+kind = "bed"
+duration_s = 25
+variants = 4
+variant_prompts = ["", "", "Wind blowing through a pine forest, needles hissing and trunks creaking softly, steady and calm, no birds, no music, no voices, seamless ambience loop", "Cold high mountain wind over bare rocks and ridges, deep airy whoosh with slow swells, no music, no voices, seamless ambience loop"]
+time_of_day = ["any"]
+prompt = "Soft wind blowing through tall grass and trees, gentle gusts, airy and calm, seamless ambience loop"
+
+[[primitive]]
+id = "blizzard"
+category = "blizzard"
+kind = "bed"
+duration_s = 25
+variants = 3
+variant_prompts = ["", "", "Calm winter snowfall with a light steady cold wind, soft snow hiss in a quiet forest, gentle and even, no music, no voices, seamless ambience loop"]
+excludes = ["insects", "birds"]
+time_of_day = ["any"]
+prompt = "Howling winter blizzard, snow hissing against windows, strong cold wind gusts, seamless ambience loop"
+
+# ───────────── Огонь / вода ─────────────
+[[primitive]]
+id = "campfire"
+category = "fire"
+kind = "bed"
+duration_s = 22
+variants = 3
+variant_prompts = ["", "", "Wood fire burning in a stone fireplace indoors, warm soft crackling and gentle hiss, cozy quiet room, no music, no voices, seamless ambience loop"]
+time_of_day = ["any"]
+prompt = "Crackling campfire close up, wood popping and hissing softly, no voices, seamless ambience loop"
+
+[[primitive]]
+id = "fire_pop"
+category = "fire_events"
+kind = "event"
+base_rate_per_min = 4
+duration_s = 1.5
+variants = 3
+requires = ["fire"]
+time_of_day = ["any"]
+prompt = "Single sharp wood crack and ember pop from a campfire, one-shot"
+
+[[primitive]]
+id = "stream"
+category = "water"
+kind = "bed"
+duration_s = 22
+variants = 3
+variant_prompts = ["", "", "Small waterfall heard from a short distance in a forest, steady soft rushing water splashing over rocks, no birds, no music, no voices, seamless ambience loop"]
+time_of_day = ["any"]
+prompt = "Small forest stream babbling over stones, close and clear, seamless ambience loop"
+
+[[primitive]]
+id = "lake_shore"
+category = "lake"
+kind = "bed"
+duration_s = 25
+variants = 2
+time_of_day = ["any"]
+prompt = "Calm lake water gently lapping against a pebble shore and a wooden boat, small soft ripples, no birds, no music, no voices, seamless ambience loop"
+variant_prompts = ["", "Quiet lake at dawn, very gentle water lapping on sand and reeds, still and peaceful, no birds, no music, no voices, seamless ambience loop"]
+
+[[primitive]]
+id = "fish_splash"
+category = "lake"
+kind = "event"
+base_rate_per_min = 0.4
+duration_s = 2
+variants = 1
+time_of_day = ["dawn", "day", "dusk"]
+prompt = "A single small fish jumping and splashing on a calm lake surface, isolated, no background ambience, one-shot"
+
+# ───────────── Море ─────────────
+[[primitive]]
+id = "sea_surf"
+category = "sea"
+kind = "bed"
+duration_s = 25
+variants = 2
+time_of_day = ["any"]
+prompt = "Gentle sea surf on a sandy beach, small waves rolling in and washing back softly, calm, no gulls, no music, no voices, seamless ambience loop"
+variant_prompts = ["", "Ocean waves breaking on a pebble shore, fuller surf with pebbles pulled back by the water, steady, no gulls, no music, no voices, seamless ambience loop"]
+
+[[primitive]]
+id = "gull"
+category = "sea"
+kind = "event"
+base_rate_per_min = 0.6
+duration_s = 4
+variants = 2
+time_of_day = ["dawn", "day"]
+prompt = "A single seagull calling a few times while flying over the shore, no waves, isolated, no background ambience, one-shot"
+
+[[primitive]]
+id = "wave_crash"
+category = "sea"
+kind = "event"
+base_rate_per_min = 0.5
+duration_s = 7
+variants = 2
+time_of_day = ["any"]
+prompt = "One large ocean wave crashing on the shore and washing out with foam, single wave, no gulls, no music, one-shot"
+
+# ───────────── Живность ─────────────
+[[primitive]]
+id = "birds_morning"
+category = "birds"
+kind = "event"
+base_rate_per_min = 6
+duration_s = 4
+variants = 4
+time_of_day = ["dawn", "day"]
+prompt = "A single songbird singing a short melodic phrase in a quiet forest, isolated, no background, one-shot"
+
+[[primitive]]
+id = "woodpecker"
+category = "birds"
+kind = "event"
+base_rate_per_min = 0.7
+duration_s = 3
+variants = 2
+time_of_day = ["day"]
+prompt = "Woodpecker drumming on a tree trunk in the distance, short burst, one-shot"
+
+[[primitive]]
+id = "cuckoo"
+category = "birds"
+kind = "event"
+base_rate_per_min = 0.4
+duration_s = 4
+variants = 2
+excludes = ["frogs"]
+time_of_day = ["day"]
+prompt = "Cuckoo calling a few times in a distant forest, one-shot"
+
+[[primitive]]
+id = "crickets"
+category = "insects"
+kind = "bed"
+duration_s = 22
+variants = 2
+time_of_day = ["dusk", "night"]
+prompt = "Field crickets chirping on a warm summer night, steady chorus, no other animals, seamless ambience loop"
+
+[[primitive]]
+id = "grasshoppers"
+category = "insects"
+kind = "bed"
+duration_s = 22
+variants = 2
+time_of_day = ["day"]
+prompt = "Grasshoppers buzzing in a sunny summer meadow, dense and bright, seamless ambience loop"
+
+[[primitive]]
+id = "frogs"
+category = "frogs"
+kind = "bed"
+duration_s = 22
+variants = 3
+time_of_day = ["dusk", "night"]
+prompt = "Frogs croaking near a pond at night, chorus, seamless ambience loop"
+
+[[primitive]]
+id = "owl"
+category = "night_animals"
+kind = "event"
+base_rate_per_min = 0.5
+duration_s = 4
+variants = 2
+time_of_day = ["night"]
+prompt = "Owl hooting softly in a dark forest, distant, one-shot"
+
+[[primitive]]
+id = "wolf_howl"
+category = "night_animals"
+kind = "event"
+base_rate_per_min = 0.25
+duration_s = 7
+variants = 3
+time_of_day = ["night"]
+prompt = "A single lone wolf howling in a distant snowy forest at night, long mournful howl, natural reverb, one-shot"
+
+# ───────────── Места ─────────────
+[[primitive]]
+id = "forest_day"
+category = "forest"
+kind = "bed"
+duration_s = 25
+variants = 2
+time_of_day = ["day"]
+prompt = "Calm deciduous forest background in daytime, leaves rustling, very distant birds, seamless ambience loop"
+
+[[primitive]]
+id = "forest_night"
+category = "forest"
+kind = "bed"
+duration_s = 25
+variants = 2
+time_of_day = ["night"]
+prompt = "Quiet forest at night, faint rustling and distant insects, dark and still, seamless ambience loop"
+
+[[primitive]]
+id = "countryside"
+category = "countryside"
+kind = "bed"
+duration_s = 25
+variants = 2
+time_of_day = ["dawn", "day", "dusk"]
+prompt = "Peaceful village countryside in summer, distant rooster and dogs, wind in fields, seamless ambience loop"
+
+[[primitive]]
+id = "city_street"
+category = "city"
+kind = "bed"
+duration_s = 25
+variants = 2
+time_of_day = ["day"]
+prompt = "Busy city street ambience, traffic hum, distant horns and footsteps, no music, seamless ambience loop"
+
+[[primitive]]
+id = "city_night"
+category = "city"
+kind = "bed"
+duration_s = 25
+variants = 2
+time_of_day = ["night"]
+prompt = "City at night heard from an open window, distant traffic hum, occasional far siren, calm, seamless ambience loop"
+
+[[primitive]]
+id = "cafe"
+category = "cafe"
+kind = "bed"
+duration_s = 25
+variants = 2
+time_of_day = ["any"]
+prompt = "Cozy cafe interior, indistinct quiet chatter, cups and spoons clinking softly, no music, seamless ambience loop"
+
+# ───────────── События стихий / болото ─────────────
+[[primitive]]
+id = "wind_gust"
+category = "wind"
+kind = "event"
+base_rate_per_min = 0.7
+duration_s = 6
+variants = 3
+time_of_day = ["any"]
+prompt = "A single soft gust of wind swelling and fading away through trees, isolated, no rain, no music, one-shot"
+
+[[primitive]]
+id = "ice_crack"
+category = "blizzard"
+kind = "event"
+base_rate_per_min = 0.4
+duration_s = 4
+variants = 2
+time_of_day = ["any"]
+prompt = "Frozen lake ice cracking in the cold with a deep resonant ping, distant, isolated, no people, no footsteps, one-shot"
+
+[[primitive]]
+id = "snow_slide"
+category = "blizzard"
+kind = "event"
+base_rate_per_min = 0.4
+duration_s = 3
+variants = 1
+time_of_day = ["any"]
+prompt = "A clump of snow sliding off a pine branch and falling softly onto snow, isolated, no people, no footsteps, one-shot"
+
+[[primitive]]
+id = "frog_croak"
+category = "frogs"
+kind = "event"
+base_rate_per_min = 1.0
+duration_s = 3
+variants = 2
+time_of_day = ["dusk", "night"]
+prompt = "A single large frog croaking a few times near a pond, close, isolated, no background ambience, one-shot"
+
+[[primitive]]
+id = "marsh_reeds"
+category = "marsh"
+kind = "bed"
+duration_s = 25
+variants = 2
+time_of_day = ["any"]
+prompt = "Wide marsh with wind in dry reeds and soft shallow water movement, very distant insects, open and calm, no music, no voices, seamless ambience loop"
+
+# ───────────── События мест ─────────────
+[[primitive]]
+id = "rooster"
+category = "countryside"
+kind = "event"
+base_rate_per_min = 0.3
+duration_s = 4
+variants = 1
+time_of_day = ["dawn", "day"]
+prompt = "A single rooster crowing in a distant village yard, natural outdoor reverb, isolated, no people, no music, one-shot"
+
+[[primitive]]
+id = "dog_bark"
+category = "countryside"
+kind = "event"
+base_rate_per_min = 0.35
+duration_s = 3
+variants = 1
+time_of_day = ["dawn", "day", "dusk"]
+prompt = "A dog barking a few times far away across a village, distant and calm, isolated, no people, no music, one-shot"
+
+[[primitive]]
+id = "cow_moo"
+category = "countryside"
+kind = "event"
+base_rate_per_min = 0.3
+duration_s = 4
+variants = 1
+time_of_day = ["day"]
+prompt = "A single cow mooing in a distant pasture, natural outdoor sound, isolated, no people, no music, one-shot"
+
+[[primitive]]
+id = "sheep_bleat"
+category = "countryside"
+kind = "event"
+base_rate_per_min = 0.3
+duration_s = 3
+variants = 1
+time_of_day = ["day"]
+prompt = "A couple of sheep and a goat bleating in a meadow at a distance, isolated, no people, no music, one-shot"
+
+[[primitive]]
+id = "car_pass"
+category = "city"
+kind = "event"
+base_rate_per_min = 0.6
+duration_s = 6
+variants = 2
+time_of_day = ["day", "night"]
+prompt = "A single car passing by at a distance on a wet street, smooth tyre hiss rising and fading, no horn, no siren, no voices, one-shot"
+
+[[primitive]]
+id = "tram_pass"
+category = "city"
+kind = "event"
+base_rate_per_min = 0.25
+duration_s = 8
+variants = 1
+time_of_day = ["day"]
+prompt = "A tram passing by a few streets away, soft rumble of wheels on rails and a faint distant bell, no voices, no siren, one-shot"
+
+[[primitive]]
+id = "cup_clink"
+category = "cafe"
+kind = "event"
+base_rate_per_min = 1.2
+duration_s = 2
+variants = 2
+time_of_day = ["any"]
+prompt = "A porcelain coffee cup placed on a saucer with a soft clink and a spoon tap, close, isolated, no voices, no music, one-shot"
+
+[[primitive]]
+id = "espresso"
+category = "cafe"
+kind = "event"
+base_rate_per_min = 0.4
+duration_s = 4
+variants = 1
+time_of_day = ["any"]
+prompt = "Short hiss of an espresso machine steam wand frothing milk behind a cafe counter, isolated, no voices, no music, one-shot"

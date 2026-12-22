@@ -1,0 +1,13 @@
+{
+  "text": "A clump of snow sliding off a pine branch and falling softly onto snow, isolated, no people, no footsteps, one-shot",
+  "duration_seconds": 3.0,
+  "prompt_influence": 0.5,
+  "loop": false,
+  "model_id": "eleven_text_to_sound_v3",
+  "id": "snow_slide",
+  "variant": 1,
+  "category": "blizzard",
+  "kind": "event",
+  "output_format": "mp3_44100_128",
+  "generated_at": "2026-11-28T08:25:27+00:00"
+}
