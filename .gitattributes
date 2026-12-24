@@ -1,0 +1,2 @@
+# the translation test matches LF line ends, also on Windows checkouts
+*.po text eol=lf
