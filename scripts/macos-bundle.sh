@@ -11,16 +11,28 @@ SIGN_ID="${SIGN_ID:-$(security find-identity -v -p codesigning | awk '/Developer
 [ -n "$SIGN_ID" ] || { echo "no Developer ID Application identity" >&2; exit 1; }
 OUT=dist
 APP="$OUT/iridium.app"
-DMG="$OUT/iridium-$VERSION-macos-$(uname -m).dmg"
+DMG="$OUT/iridium_${VERSION}_macos_$(uname -m).dmg"
+
+# The sound packs are release assets, not in git. auextra is third-party, see THIRD_PARTY_SOUNDS.md.
+pack() { # file, release tag, sha256
+    if [ ! -f "assets/$1" ]; then
+        curl -fL --retry 3 -o "assets/$1.part" "https://github.com/DuoHuman/iridium/releases/download/$2/$1"
+        mv "assets/$1.part" "assets/$1"
+    fi
+    echo "$3  assets/$1" | shasum -a 256 -c - || { echo "wrong checksum: assets/$1" >&2; exit 1; }
+}
+pack core.irdpak sound-pack-core-v1 af5fac4abff8c8212bf89187c80195013284fa1ede4290c1a4589f8eb5a39782
+pack auextra.irdpak sound-pack-auextra-v1 4374b3bd3de141eb4f6e6f9736e8ee6549895991f6dd9045276f7d25ed2305c3
 
 MACOSX_DEPLOYMENT_TARGET=11.0 cargo build --release --locked
 
 rm -rf "$APP" "$DMG"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp target/release/dhvibe "$APP/Contents/MacOS/"
-cp -R assets "$APP/Contents/Resources/assets"
-rm "$APP/Contents/Resources/assets/icon-macos-1024.png"
-cp LICENSE NOTICE.md "$APP/Contents/Resources/"
+# the same set as the Windows zip: loose sounds and manifests are only for development
+mkdir "$APP/Contents/Resources/assets"
+cp -R assets/core.irdpak assets/auextra.irdpak assets/covers assets/icon.png "$APP/Contents/Resources/assets/"
+cp LICENSE NOTICE.md THIRD_PARTY_SOUNDS.md "$APP/Contents/Resources/"
 
 ICONSET="$OUT/AppIcon.iconset"
 mkdir -p "$ICONSET"
