@@ -1,2 +1,2 @@
-# the translation test matches LF line ends, also on Windows checkouts
+# the Russian catalogue is generated with LF line endings
 *.po text eol=lf
