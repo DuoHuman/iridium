@@ -1,10 +1,10 @@
 # Contributing
 
-Thanks for looking. iridium is a small Windows application; changes are welcome.
+Thanks for looking. iridium is a small desktop application for Windows and macOS (Apple silicon); changes are welcome.
 
 ## Before you start
 
-- Windows 10/11, Rust (stable, 2021 edition). `cargo build` and `cargo test` run on the
+- Windows 10/11 or macOS, Rust (stable, 2021 edition). `cargo build` and `cargo test` run on the
   whole workspace; there is no other tooling to install.
 - Open an issue first for anything bigger than a bug fix, so we agree on the direction.
 
@@ -17,7 +17,8 @@ Thanks for looking. iridium is a small Windows application; changes are welcome.
   strings run `python tools/gen_po.py`; the test `slint_tr_strings_are_translated` fails
   when a Russian translation is missing.
 - **New logic comes with a test** (unit tests sit next to the code).
-- `unsafe` only around Win32 calls, wrapped in a safe function.
+- `unsafe` only around platform calls (Win32, and the Objective-C runtime in `src/reopen.rs` on
+  macOS), wrapped in a safe function. Platform code sits behind `#[cfg(target_os = ...)]`.
 - `cargo fmt` (see `rustfmt.toml`) and no new `cargo clippy` warnings.
 
 ## Checks

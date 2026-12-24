@@ -2,13 +2,13 @@
 
 # iridium
 
-**Living worlds of sound.** An endless, never-repeating soundscape player for Windows: rain in
+**Living worlds of sound.** An endless, never-repeating soundscape player for Windows and macOS: rain in
 a forest, a night pond, a steppe at noon. Built from a live synthesizer and real nature
 recordings, with a calm artwork scene on top.
 
 [![CI](https://github.com/DuoHuman/iridium/actions/workflows/ci.yml/badge.svg)](https://github.com/DuoHuman/iridium/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-b3cba9.svg)](LICENSE)
-![Platform: Windows](https://img.shields.io/badge/platform-Windows%2010%2F11-24372e.svg)
+![Platform: Windows and macOS](https://img.shields.io/badge/platform-Windows%2010%2F11%20%7C%20macOS%20(Apple%20silicon)-24372e.svg)
 
 [Download](https://github.com/progressionnetwork/iridium-releases/releases) ·
 [Website](https://iridium.duohuman.ai) ·
@@ -43,7 +43,8 @@ different.
 - **Time of day from the clock**: dawn, day, dusk and night follow sunrise and sunset at your
   location.
 - **Lives in the tray**: play, pause and world switching from the tray menu, a compact
-  always-on-top mini player, sleep timer, start/stop schedule, autostart with Windows.
+  always-on-top mini player, sleep timer, start/stop schedule, autostart with Windows. On macOS the icon is in the menu bar
+  and a Dock click brings the window back.
 - **Calm by default**: full screen with the scene only, a still-image mode and reduced motion.
 - **English and Russian** interface.
 - **Private and offline.** No account, no telemetry. The only network request the app ever makes
@@ -73,13 +74,20 @@ iridium works without it.
 
 ## Install
 
-Windows 10 or 11, x64. Download the latest `iridium_<version>_x64.zip` from the
-[releases page](https://github.com/progressionnetwork/iridium-releases/releases), unpack it and
-run `iridium.exe`. The release includes the sounds and artwork, so it works right away.
+Download from the [releases page](https://github.com/progressionnetwork/iridium-releases/releases)
+(site: [iridium.duohuman.ai](https://iridium.duohuman.ai/en/download)). Both builds include the
+sounds and artwork, so they work right away.
+
+- **Windows 10 or 11, x64**: `iridium_<version>_x64.zip`. Unpack it and run `iridium.exe`.
+- **macOS, Apple silicon**: `iridium_<version>_macos_arm64.dmg`. Open it, drag iridium to
+  Applications and start it. The app is signed with a Developer ID and notarized by Apple. It does
+  not run on Intel Macs. Tested on macOS 26 only. Not available on macOS yet: start at login,
+  sleep or shut down when a timer ends, and the single-instance check.
 
 ## Build from source
 
-You need [Rust](https://rustup.rs) (stable) and the Windows MSVC toolchain.
+You need [Rust](https://rustup.rs) (stable) and the Windows MSVC toolchain, or Xcode command line
+tools on macOS.
 
 ```
 git clone https://github.com/DuoHuman/iridium

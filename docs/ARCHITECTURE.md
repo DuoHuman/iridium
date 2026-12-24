@@ -52,6 +52,11 @@ you can also add your own folders under Settings → My sounds.
   window share one `AppState` global. All text goes through `@tr()` (en, ru).
 - **Settings and data.** TOML files in the per-user data folder (Settings has a button that
   opens it; override with `IRIDIUM_DATA_DIR`). A failed save never loses the in-memory draft.
+- **macOS.** The same code builds for Apple silicon. `scripts/macos-bundle.sh` builds, signs and
+  notarizes `iridium.app` and the `.dmg` (it downloads the two sound packs from the releases and
+  checks their SHA-256); `store::assets_dir()` finds `Contents/Resources/assets`; `src/reopen.rs`
+  adds the Dock-click handler. Start at login, the sleep/shutdown timer actions and the
+  single-instance check are Windows only for now.
 - **Tray, schedule, single instance.** `tray.rs`, `schedule.rs` (start/stop times, sleep timer,
   autostart), `single.rs` (a second launch focuses the running window).
 - **Screenshots.** `dhvibe --shot <dir>` renders every screen at several window sizes through

@@ -3,12 +3,12 @@
 # iridium
 
 **Живые звуковые миры.** Бесконечный, никогда не повторяющийся плеер звуковых пейзажей для
-Windows: дождь в лесу, ночной пруд, степь в полдень. Живой синтезатор и настоящие записи
+Windows и macOS: дождь в лесу, ночной пруд, степь в полдень. Живой синтезатор и настоящие записи
 природы, а сверху спокойная сцена с иллюстрацией.
 
 [![CI](https://github.com/DuoHuman/iridium/actions/workflows/ci.yml/badge.svg)](https://github.com/DuoHuman/iridium/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-b3cba9.svg)](LICENSE)
-![Platform: Windows](https://img.shields.io/badge/platform-Windows%2010%2F11-24372e.svg)
+![Platform: Windows and macOS](https://img.shields.io/badge/platform-Windows%2010%2F11%20%7C%20macOS%20(Apple%20silicon)-24372e.svg)
 
 [Скачать](https://github.com/progressionnetwork/iridium-releases/releases) ·
 [Сайт](https://iridium.duohuman.ai) ·
@@ -42,7 +42,8 @@ iridium играет фоновый звук для глубокой работ�
   Можно сгенерировать новый случайный мир или пусть iridium сам меняет миры раз в несколько минут.
 - **Время суток по часам**: рассвет, день, закат и ночь следуют за солнцем в вашем месте.
 - **Живёт в трее**: пуск, пауза и смена мира из меню трея, компактный плеер поверх окон,
-  таймер сна, расписание старта и остановки, автозапуск с Windows.
+  таймер сна, расписание старта и остановки, автозапуск с Windows. На macOS значок в строке меню,
+  а клик по Dock возвращает окно.
 - **Спокойно по умолчанию**: полноэкранная сцена, режим статичной картинки и сниженная анимация.
 - **Интерфейс на русском и английском.**
 - **Приватно и офлайн.** Без аккаунта и телеметрии. Единственный сетевой запрос, который делает
@@ -72,13 +73,20 @@ iridium работает.
 
 ## Установка
 
-Windows 10 или 11, x64. Скачайте последний `iridium_<версия>_x64.zip` со
-[страницы релизов](https://github.com/progressionnetwork/iridium-releases/releases), распакуйте и
-запустите `iridium.exe`. В релиз входят звуки и иллюстрации, поэтому всё работает сразу.
+Скачайте со [страницы релизов](https://github.com/progressionnetwork/iridium-releases/releases)
+(сайт: [iridium.duohuman.ai](https://iridium.duohuman.ai/ru/download)). В обе сборки входят звуки и
+иллюстрации, поэтому всё работает сразу.
+
+- **Windows 10 или 11, x64**: `iridium_<версия>_x64.zip`. Распакуйте и запустите `iridium.exe`.
+- **macOS, Apple Silicon**: `iridium_<версия>_macos_arm64.dmg`. Откройте, перетащите iridium в
+  Программы и запустите. Приложение подписано Developer ID и нотаризовано Apple. На Mac с Intel не
+  запускается. Проверено только на macOS 26. На macOS пока нет автозапуска при входе, усыпления и
+  выключения по таймеру и защиты от второй копии.
 
 ## Сборка из исходников
 
-Нужны [Rust](https://rustup.rs) (stable) и набор инструментов Windows MSVC.
+Нужны [Rust](https://rustup.rs) (stable) и набор инструментов Windows MSVC или Xcode command line
+tools на macOS.
 
 ```
 git clone https://github.com/DuoHuman/iridium
