@@ -15,6 +15,8 @@ mod store;
 mod strings;
 mod sun;
 mod tray;
+#[cfg(target_os = "macos")]
+mod reopen;
 mod viz;
 mod worlds;
 
@@ -114,13 +116,16 @@ fn navigate(app: &mut App, w: &Windows, page: i32) {
     w.main.invoke_refocus();
 }
 
+/// Opens a URL or a folder with the system handler.
+const OPENER: &str = if cfg!(target_os = "macos") { "open" } else { "explorer" };
+
 /// DuoHuman AI products page in the default browser.
 fn open_products(lang: Lang) {
     open_url(app::products_url(lang));
 }
 
 fn open_url(url: &str) {
-    if let Err(e) = std::process::Command::new("explorer").arg(url).spawn() {
+    if let Err(e) = std::process::Command::new(OPENER).arg(url).spawn() {
         tracing::warn!(%e, url, "open url");
     }
 }
@@ -898,7 +903,7 @@ fn main() -> Result<(), slint::PlatformError> {
     st.on_open_user_folder(with_app!(|a, _w| {
         let dir = a.user_roots().into_iter().next().unwrap_or_else(store::default_user_sound_dir);
         let _ = std::fs::create_dir_all(&dir);
-        if let Err(e) = std::process::Command::new("explorer").arg(&dir).spawn() {
+        if let Err(e) = std::process::Command::new(OPENER).arg(&dir).spawn() {
             tracing::warn!(%e, "open folder");
         }
     }));
@@ -929,7 +934,7 @@ fn main() -> Result<(), slint::PlatformError> {
     st.on_open_data_folder(with_app!(|_a, _w| {
         let dir = store::data_dir();
         let _ = std::fs::create_dir_all(&dir);
-        if let Err(e) = std::process::Command::new("explorer").arg(&dir).spawn() {
+        if let Err(e) = std::process::Command::new(OPENER).arg(&dir).spawn() {
             tracing::warn!(%e, "open data folder");
         }
     }));
@@ -945,7 +950,7 @@ fn main() -> Result<(), slint::PlatformError> {
         a.show_onboarding(&w.main.global::<AppState>());
     }));
     st.on_open_website(|| {
-        if let Err(e) = std::process::Command::new("explorer").arg("https://duohuman.ai").spawn() {
+        if let Err(e) = std::process::Command::new(OPENER).arg("https://duohuman.ai").spawn() {
             tracing::warn!(%e, "open website");
         }
     });
@@ -1082,6 +1087,10 @@ fn main() -> Result<(), slint::PlatformError> {
                 hide_main(a, &w);
                 w.main.window().set_minimized(false);
             }
+            #[cfg(target_os = "macos")]
+            if reopen::take() {
+                show_main(a, &w);
+            }
             let actions = a.tray.as_ref().map(|t| t.poll()).unwrap_or_default();
             for act in actions {
                 match act {
@@ -1194,6 +1203,8 @@ fn main() -> Result<(), slint::PlatformError> {
             show_main(&mut a, &w);
         }
     }
+    #[cfg(target_os = "macos")]
+    reopen::install();
     slint::run_event_loop_until_quit()?;
 
     // persist settings + last session (not in screenshot mode)

@@ -9,6 +9,9 @@ pub fn assets_dir() -> PathBuf {
     if let Ok(exe) = std::env::current_exe() {
         if let Some(dir) = exe.parent() {
             candidates.push(dir.join("assets"));
+            // macOS bundle: Contents/MacOS/ → Contents/Resources/assets
+            #[cfg(target_os = "macos")]
+            candidates.push(dir.join("../Resources/assets"));
             // target/{debug,release}/ → crate root
             if let Some(root) = dir.parent().and_then(|p| p.parent()) {
                 candidates.push(root.join("assets"));
