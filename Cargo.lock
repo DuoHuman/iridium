@@ -1289,6 +1289,7 @@ dependencies = [
  "chrono",
  "directories",
  "image",
+ "objc2 0.5.2",
  "png 0.17.16",
  "serde",
  "serde_json",
