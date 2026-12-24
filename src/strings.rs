@@ -540,7 +540,8 @@ mod tests {
     #[test]
     fn slint_tr_strings_are_translated() {
         let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
-        let po = std::fs::read_to_string(root.join("lang/ru/LC_MESSAGES/dh-vibe.po")).unwrap();
+        // git on Windows may check the file out with CRLF
+        let po = std::fs::read_to_string(root.join("lang/ru/LC_MESSAGES/dh-vibe.po")).unwrap().replace("\r\n", "\n");
         let mut missing = Vec::new();
         for f in std::fs::read_dir(root.join("ui")).unwrap() {
             let p = f.unwrap().path();
