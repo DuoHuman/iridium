@@ -21,6 +21,12 @@ recordings, with a calm artwork scene on top.
 
 ## What it is
 
+iridium is the ideological, more modern continuation of [Aura](https://umopit.ru/Aura.htm), the
+nature-sound mixer: the same idea of living worlds with an "activity" slider, links between
+sounds and a schedule by time of day and sunrise, rebuilt with a live synthesizer, smooth
+day-to-night transitions, a studio, a tray player and a modern interface. It is an independent
+project, not affiliated with or endorsed by the authors of Aura.
+
 iridium plays background sound for deep work, rest and sleep. There is nothing to compose and
 no playlist: pick a **world** and it keeps going, and it does not loop. Every hour sounds
 different.
@@ -55,6 +61,15 @@ different.
 </table>
 
 <p align="center"><img src="docs/screenshots/mini-player.jpg" alt="Compact player" width="380"></p>
+
+## Optional pack of third-party recordings
+
+Some worlds (Lake at dawn, Taiga, Nightingale night, Steppe at noon and others) need extra
+recordings from the AuExtra packs of Aura. We attach them as `auextra.irdpak` to a
+[separate release](https://github.com/DuoHuman/iridium/releases/tag/sound-pack-auextra-v1).
+**It is not ours and not MIT**: the rights belong to the authors and DuoHuman claims none, and we
+remove the file when a rights holder asks. Read [THIRD_PARTY_SOUNDS.md](THIRD_PARTY_SOUNDS.md).
+iridium works without it.
 
 ## Install
 

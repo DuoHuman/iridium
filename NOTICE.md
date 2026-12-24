@@ -20,8 +20,12 @@ packaging format (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)); it carries 
 - **Product screenshots** in `ui/promo/` (the DuoHuman AI products banner) show the apps
   LogAgent, Pulse and SpaceMonitor. © DuoHuman, all rights reserved; included only so that the
   banner can be built.
-- **Third-party user sound packs** that the app can map into its categories (`assets/packs.toml`,
-  for example AuExtra) are never included and keep their authors' licences.
+- **`auextra.irdpak`**, a pack of third-party recordings (AuExtra, from the Aura application), is
+  attached to a separate release and is not licensed by DuoHuman at all. Read
+  [THIRD_PARTY_SOUNDS.md](THIRD_PARTY_SOUNDS.md): the rights belong to the authors, and we remove
+  the file on request.
+- Other **third-party user sound packs** that the app can map into its categories
+  (`assets/packs.toml`) are never included and keep their authors' licences.
 - The names "DuoHuman", "iridium", "LogAgent", "Pulse", "SpaceMonitor" and their logos are
   trademarks of DuoHuman. If you fork iridium and redistribute it, please use another name.
 
